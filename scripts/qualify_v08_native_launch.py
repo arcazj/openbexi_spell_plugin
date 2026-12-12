@@ -270,7 +270,9 @@ def pki(directory, *, extra_peers=()):
 def load_runtime(directory, output):
     archive = directory / "runtime.tar.gz"
     sha, size, deadline = hashlib.sha256(), 0, time.monotonic() + 120
-    with urlopen(ARCHIVE, timeout=30) as response, archive.open("xb") as stream:
+    local = os.environ.get("OPENBEXI_VERIFIED_RUNTIME_ARCHIVE")
+    source = Path(local).open("rb") if local else urlopen(ARCHIVE, timeout=30)
+    with source as response, archive.open("xb") as stream:
         while chunk := response.read(1024 * 1024):
             size += len(chunk)
             if size > ARCHIVE_SIZE or time.monotonic() > deadline:
