@@ -353,6 +353,7 @@ class TerminalSettlement:
                 reasons=reasons,
             ),
         )
+        self.authority.monitors.finish(execution["id"])
         return self.snapshot(execution["id"])
 
     def _work_journals(self, execution_id):

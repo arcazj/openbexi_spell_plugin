@@ -49,10 +49,26 @@ class BrowserWorkspace:
             "/workspace/": ("index.html", "text/html; charset=utf-8"),
             "/workspace/app.js": ("app.js", "text/javascript; charset=utf-8"),
             "/workspace/app.css": ("app.css", "text/css; charset=utf-8"),
+            "/workspace/operator.js": ("operator.js", "text/javascript; charset=utf-8"),
         }
-        if handler.command == "GET" and handler.path in assets:
-            name, media = assets[handler.path]
-            raw = files("openbexi_spell_server").joinpath("browser_assets", name).read_bytes()
+        resolver_assets = {
+            "/workspace/timeline.js": ("assets/timeline.js", "text/javascript"),
+            "/workspace/three.min.js": ("assets/three.min.js", "text/javascript"),
+            "/workspace/DragControls.js": ("assets/DragControls.js", "text/javascript"),
+            "/workspace/scenarios.json": ("upstream/scenario/scenario.json", "application/json"),
+        }
+        if handler.command == "GET" and handler.path in assets | resolver_assets:
+            if handler.path in assets:
+                name, media = assets[handler.path]
+                raw = files("openbexi_spell_server").joinpath("browser_assets", name).read_bytes()
+            else:
+                name, media = resolver_assets[handler.path]
+                try:
+                    raw = (
+                        files("openbexi_timeline_resolver").joinpath(*name.split("/")).read_bytes()
+                    )
+                except (ModuleNotFoundError, FileNotFoundError) as error:
+                    raise Fault(404, "schedule_unavailable") from error
             handler.send_response(200)
             handler.send_header("Content-Type", media)
             handler.send_header("Content-Length", str(len(raw)))

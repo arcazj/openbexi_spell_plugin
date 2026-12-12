@@ -102,6 +102,13 @@ def test_public_launch_uses_a_private_one_shot_delivery_and_original_worker_proo
     alice, observer, _, context, cs, execution, worker = assigned_cluster
     key = str(uuid.uuid4())
     eid = execution["id"]
+    assert "native_root_result" not in observer.read("A", "executions")["executions"][0]
+    observer.request(
+        "POST",
+        "/v1/contexts/A/portal",
+        {"method": "monitor.join", "payload": {"execution_id": eid}},
+        key=str(uuid.uuid4()),
+    )
     assert observer.read("A", "health")["native_launch"] is False
     assert alice.read("A", "health")["native_launch"] is True
     reserved = alice.read("A", "executions")["executions"][0]

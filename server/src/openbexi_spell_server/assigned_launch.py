@@ -76,6 +76,7 @@ class AssignedLaunch:
                     "INSERT INTO assigned_native_results VALUES(?,?,?)",
                     (grant.execution_id, member[0], status),
                 )
+                self.authority.monitors.finish(grant.execution_id)
                 self.store._event(
                     "NATIVE_ROOT_RESULT_OBSERVED",
                     {"execution_id": grant.execution_id, "native_status": status},

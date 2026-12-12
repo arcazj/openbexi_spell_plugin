@@ -75,6 +75,7 @@ class Route:
             ("/v1/worker/command-report", "openbexi.worker/2"),
             ("/v1/worker/command-disposition", "openbexi.worker/2"),
             ("/v1/host/terminal/bind", "openbexi.host-terminal/1"),
+            ("/v1/host/portal/inventory", "openbexi.host-portal/1"),
             ("/v1/host/handoff/status", "openbexi.host-handoff/1"),
             ("/v1/host/handoff/complete", "openbexi.host-handoff/1"),
             ("/v1/host/handoff/resume", "openbexi.host-handoff/1"),
@@ -130,7 +131,14 @@ class Route:
                 upstream_code = upstream_fault_code(body)
                 # Do not forward arbitrary upstream body text or configuration details.
                 if response.status in (400, 403, 404, 409, 413, 503):
-                    raise Fault(response.status, "context_request_denied")
+                    from .contracts import PORTAL_ERRORS
+
+                    raise Fault(
+                        response.status,
+                        upstream_code
+                        if upstream_code in PORTAL_ERRORS
+                        else "context_request_denied",
+                    )
                 raise Fault(503, "context_unavailable")
             if type(body) is not dict or set(body) != {"schema", "result"}:
                 raise Fault(503, "context_protocol_error")

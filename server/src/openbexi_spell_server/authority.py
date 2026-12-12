@@ -16,6 +16,7 @@ from dataclasses import asdict, dataclass
 from typing import TYPE_CHECKING
 from .mutex import ExecutionMutex
 from .liveness import ControllerLiveness
+from .monitoring import MonitorSeats
 
 if TYPE_CHECKING:
     from .assigned_launch import AssignedLaunch
@@ -151,6 +152,7 @@ class ExecutionAuthority:
             if getattr(store, "execution_authority", None) is not None:
                 raise ValueError("Context already has an execution authority")
         store.execution_authority = self
+        self.monitors = MonitorSeats(self)
         if controller_liveness_seconds is not None:
             self.liveness = ControllerLiveness(
                 self, controller_liveness_seconds, clock=monotonic_clock
@@ -292,6 +294,19 @@ class ExecutionAuthority:
                 )
             for row in self.store.db.execute(query):
                 item = self._public(row)
+                members = self.monitors.members(row["id"])
+                admitted = row["owner"] == subject or subject in members
+                terminal = row["lifecycle"].startswith("TERMINAL") or (
+                    assigned_launch and row["native_status"] is not None
+                )
+                item.update(
+                    monitor_count=0 if terminal else len(members),
+                    monitoring=subject in members,
+                    finished=bool(terminal),
+                )
+                if not admitted:
+                    executions.append(item)
+                    continue
                 if assigned_launch:
                     item["native_start_admitted"] = bool(row["start_hash"])
                     item["native_root_registered"] = bool(row["root_registered"])
@@ -685,6 +700,7 @@ class ExecutionAuthority:
             (claim["requester"], claim["connection_id"], row["id"]),
         )
         self.store.db.execute("UPDATE claims SET state='ACCEPTED' WHERE id=?", (claim["id"],))
+        self.monitors.transfer(row["id"], subject, claim["requester"])
         self.store._event(
             "CONTROL_CLAIM_ACCEPTED", {"execution_id": row["id"], "claim_id": claim["id"]}
         )

@@ -487,6 +487,7 @@ class LiveFamilyHandoff(NativePauseBarrier):
             (claim["requester"], claim["connection_id"], execution["id"]),
         )
         self.store.db.execute("UPDATE claims SET state='ACCEPTED' WHERE id=?", (claim["id"],))
+        self.authority.monitors.transfer(execution["id"], execution["owner"], claim["requester"])
         self.store._event(
             "CONTROL_OWNER_CHANGED",
             dict(

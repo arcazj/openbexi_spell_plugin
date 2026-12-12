@@ -46,8 +46,9 @@
     },
     {
       "id": "browser",
-      "os": "Pinned Chromium build with three independent authenticated profiles",
-      "role": "browser/WSS control and observation",
+      "os": "Windows workstation running Microsoft Edge and Google Chrome with four independent authenticated identities",
+      "role": "Satellite portal, native control, two monitor seats per execution, resolver scheduling and independent DSS over HTTPS/WSS",
+      "operator_deployment": "Headless Docker Compose with two satellite Contexts. Edge and Chrome run on the workstation.",
       "required": true,
       "version_rule": "Record browser version and executable SHA-256 before each run; an unspecified browser version cannot establish portability"
     },

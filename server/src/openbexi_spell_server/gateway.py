@@ -6,7 +6,7 @@ import socket
 import threading
 from urllib.parse import urlsplit
 
-from .contracts import MAX_BODY, Fault, canonical, decode, fingerprint, identifier
+from .contracts import MAX_BODY, PORTAL_ERRORS, Fault, canonical, decode, fingerprint, identifier
 from .services import one_header
 
 
@@ -55,7 +55,7 @@ class Gateway:
                 "executions",
             ):
                 pass
-            elif method == "POST" and parts[4] in ("authority", "blackboard", "commands"):
+            elif method == "POST" and parts[4] in ("authority", "blackboard", "commands", "portal"):
                 values["Idempotency-Key"] = identifier(one_header(headers, "Idempotency-Key"))
             elif method == "POST" and parts[4] == "events":
                 # Read-only replay: no mutation/idempotency key is transmitted.
@@ -94,7 +94,13 @@ class Gateway:
                 status = (
                     response.status if response.status in (400, 403, 404, 409, 413, 503) else 503
                 )
-                raise Fault(status, "listener_request_denied")
+                code = result.get("error") if isinstance(result, dict) else None
+                raise Fault(
+                    status,
+                    code
+                    if isinstance(code, str) and code in PORTAL_ERRORS
+                    else "listener_request_denied",
+                )
             if type(result) is not dict or result.get("schema") != "openbexi.listener/1":
                 raise Fault(503, "listener_protocol_error")
             return result

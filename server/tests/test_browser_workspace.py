@@ -42,7 +42,7 @@ def test_browser_routes_are_explicitly_enabled_and_same_origin(desktop_cluster, 
     assert http(server, tls, "/workspace/")[0] == 404
     server, origin = enable(desktop_cluster)
     code, headers, html = http(server, tls, "/workspace/")
-    assert code == 200 and b"Execution workspace" in html
+    assert code == 200 and b"Satellite operations" in html
     assert (
         headers["X-Frame-Options"] == "DENY"
         and "frame-ancestors 'none'" in headers["Content-Security-Policy"]

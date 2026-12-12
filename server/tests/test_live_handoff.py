@@ -145,6 +145,15 @@ def observe(ledger, pki):
         pki["context-a"]["pin"],
         pki["listener"]["client"],
     )
+    route.call(
+        envelope(
+            "A",
+            "observer",
+            "monitor.join",
+            {"execution_id": ledger["grant"].execution_id},
+            str(uuid.uuid4()),
+        )
+    )
     return route.call(envelope("A", "observer", "execution.list", {}))["executions"][0]
 
 

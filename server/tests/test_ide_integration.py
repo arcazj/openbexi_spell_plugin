@@ -394,19 +394,29 @@ def test_three_actual_desktop_panels_reserve_request_accept_and_rebind(
 def test_three_pinned_ide_clients_monitor_redacted_context_events(desktop_cluster):
     """Real TLS replay across desktop -> gateway -> Listener -> Context."""
     clients, store = desktop_cluster["clients"], desktop_cluster["store"]
+    execution = reserve(clients["alice"])
+    eid = execution["id"]
+    for role in ("bob", "observer"):
+        clients[role].request(
+            "POST",
+            "/v1/contexts/A/portal",
+            {"method": "monitor.join", "payload": {"execution_id": eid}},
+            key=str(uuid.uuid4()),
+        )
+    cursor = clients["alice"].events("A")["next_sequence"]
     with store.transaction():
         store._event(
             "CONTROL_CLAIM_REQUESTED",
-            {"execution_id": str(uuid.uuid4()), "capability": "SECRET_NEVER_EXPORT"},
+            {"execution_id": eid, "capability": "SECRET_NEVER_EXPORT"},
         )
         store._event(
             "NATIVE_DRIVER_EVENT", {"message": "SECRET_DRIVER_DATA", "token": "SECRET_NEVER_EXPORT"}
         )
-        store._event("CONTROL_OWNER_CHANGED", {"owner": "alice", "epoch": 5})
+        store._event("CONTROL_OWNER_CHANGED", {"execution_id": eid, "owner": "alice", "epoch": 5})
     observed = {}
     for role in ("alice", "bob", "observer"):
         client = clients[role]
-        first = client.events("A", after_sequence=0, limit=1)
+        first = client.events("A", after_sequence=cursor, limit=1)
         assert first["has_more"] is True
         second = client.events("A", after_sequence=first["next_sequence"], limit=1)
         assert second["has_more"] is False

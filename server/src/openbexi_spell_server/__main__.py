@@ -42,6 +42,7 @@ def main(*, driver_factory=None):
             "native_commands",
             "native_prompts",
             "host_settlement",
+            "portal",
         }
         if args.role == "context"
         else {"native_command_contexts", "native_launch_contexts"}
@@ -75,6 +76,7 @@ def main(*, driver_factory=None):
                 config["listener_fingerprint"],
                 config["subjects"],
                 worker_slots=config.get("worker_slots"),
+                portal=config.get("portal"),
                 approved_sources=config.get("approved_sources"),
                 worker_credentials=config.get("worker_credentials"),
                 worker_launch=config.get("worker_launch"),

@@ -148,7 +148,7 @@ class ContextStore:
                 result["blackboard_revisions"] = {r["key"]: r["revision"] for r in rows}
             return result
 
-    def execution_events(self, after_sequence, limit):
+    def execution_events(self, after_sequence, limit, *, subject=None):
         """Bounded, redacted Context-local monitoring replay.
 
         Never return raw event bodies: native audit events may contain driver
@@ -170,14 +170,27 @@ class ContextStore:
             "CONTROL_CONNECTION_CLOSED",
             "CONTROL_TRANSFER_PAUSE_REQUESTED",
             "CONTROL_TRANSFER_PAUSE_UNPROVEN",
+            "NATIVE_PROMPT_REGISTERED",
+            "NATIVE_PROMPT_CLOSED",
+            "OWNER_COMMAND_ADMITTED",
+            "NATIVE_ROOT_RESULT_OBSERVED",
         )
         placeholders = ",".join("?" for _ in visible)
         with self.transaction(write=False):
             latest = self.db.execute("SELECT COALESCE(MAX(sequence),0) FROM events").fetchone()[0]
+            admission = ""
+            arguments = (after_sequence, *visible)
+            if subject is not None:
+                admission = (
+                    " AND EXISTS (SELECT 1 FROM executions e WHERE e.id=json_extract(events.body,'$.execution_id') "
+                    "AND (e.owner=? OR EXISTS (SELECT 1 FROM execution_monitors m WHERE m.execution_id=e.id "
+                    "AND m.subject=? AND (m.expires IS NULL OR m.expires>?))))"
+                )
+                arguments += (subject, subject, self.execution_authority.clock())
             rows = self.db.execute(
                 f"SELECT sequence,type,body FROM events WHERE sequence>? "
-                f"AND type IN ({placeholders}) ORDER BY sequence LIMIT ?",
-                (after_sequence, *visible, limit + 1),
+                f"AND type IN ({placeholders}){admission} ORDER BY sequence LIMIT ?",
+                (*arguments, limit + 1),
             ).fetchall()
             more = len(rows) > limit
             page = rows[:limit]

@@ -5,6 +5,7 @@ The original public Fault code/status and all operation deadlines are unchanged.
 """
 
 import time
+from .contracts import PORTAL_ERRORS
 
 # Source inventory reconciled with the actual-Context diagnostic observer at
 # 302f2253242cbf5777a229def4c355b9985f4c59. Unknown codes remain redacted.
@@ -275,7 +276,11 @@ def upstream_fault_code(body):
     if type(body) is not dict or set(body) != {"error"}:
         return "unexpected_error_shape"
     code = body["error"]
-    return code if type(code) is str and code in RPC_FAULT_CODES else "unlisted_fault_code"
+    return (
+        code
+        if type(code) is str and (code in RPC_FAULT_CODES or code in PORTAL_ERRORS)
+        else "unlisted_fault_code"
+    )
 
 
 def failure_record(path, phase, status, upstream_code, started_ns, cpu_started_ns):

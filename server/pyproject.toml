@@ -14,6 +14,7 @@ dependencies = []
 
 [project.optional-dependencies]
 browser = ["wsproto==1.3.2", "h11==0.16.0"]
+portal = ["wsproto==1.3.2", "h11==0.16.0", "openbexi-ide==1.2.2"]
 
 [project.scripts]
 openbexi-spell-server = "openbexi_spell_server.__main__:main"

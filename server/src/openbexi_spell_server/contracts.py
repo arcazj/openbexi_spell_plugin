@@ -14,6 +14,45 @@ OWNER_COMMANDS = frozenset({"CMD_RUN", "CMD_STEP", "CMD_PAUSE", "CMD_ABORT", "CM
 PUBLIC_LAUNCH_METHODS = frozenset(
     {"execution.prepare", "execution.launch_status", "execution.launch"}
 )
+PORTAL_METHODS = {
+    "schedule.history": "execution:read",
+    "schedule.simulate": "execution:read",
+    "monitor.join": "execution:read",
+    "monitor.renew": "execution:read",
+    "monitor.leave": "execution:read",
+    "execution.detail": "execution:read",
+    "schedule.list": "execution:read",
+    "schedule.preview": "schedule:write",
+    "schedule.create": "schedule:write",
+    "schedule.edit": "schedule:write",
+    "schedule.cancel": "schedule:write",
+    "schedule.bind": "schedule:write",
+    "schedule.controls": "execution:control",
+    "dss.state": "dss:read",
+    "dss.control": "dss:control",
+}
+PORTAL_ERRORS = frozenset(
+    {
+        "monitoring_full",
+        "monitor_lease_expired",
+        "execution_finished",
+        "monitor_admission_required",
+        "controller_already_assigned",
+        "schedule_revision_conflict",
+        "schedule_conflict",
+        "schedule_owner_required",
+        "schedule_unavailable",
+        "schedule_changed",
+        "schedule_required",
+        "invalid_schedule",
+        "schedule_window_expired",
+        "dss_unconfigured",
+        "dss_unavailable",
+        "dss_stale",
+        "dss_action_unavailable",
+        "dss_outcome_uncertain",
+    }
+)
 PERMISSIONS = frozenset(
     {
         "context:read",
@@ -23,9 +62,13 @@ PERMISSIONS = frozenset(
         "execution:start",
         "execution:control",
         "execution:request_control",
+        "schedule:write",
+        "dss:read",
+        "dss:control",
     }
 )
 METHODS = {
+    **PORTAL_METHODS,
     "health": "context:read",
     "snapshot": "context:read",
     "blackboard.get": "blackboard:read",
@@ -225,6 +268,10 @@ def validate_envelope(
             raise Fault(400, "invalid_revision")
         if len(canonical(body["value"])) > 16384:
             raise Fault(413, "value_too_large")
+    elif method in PORTAL_METHODS:
+        identifier(value["idempotency_key"])
+        if type(value["payload"]) is not dict:
+            raise Fault(400, "invalid_fields")
     elif method == "execution.events":
         if value["idempotency_key"] is not None:
             raise Fault(400, "unexpected_idempotency_key")

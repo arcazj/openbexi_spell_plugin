@@ -12,6 +12,7 @@ from .contracts import (
     AUTHORITY_MUTATIONS,
     METHODS,
     PROMPT_METHODS,
+    PORTAL_METHODS,
     PUBLIC_LAUNCH_METHODS,
     Fault,
     envelope,
@@ -49,6 +50,7 @@ class Context:
         native_prompts=None,
         host_settlement=None,
         controller_liveness_seconds=None,
+        portal=None,
     ):
         self.store = store
         self.listener_fingerprint = fingerprint(listener_fingerprint)
@@ -150,8 +152,15 @@ class Context:
             LiveFamilyHandoff(self.authority)
         if self.authority.liveness is not None:
             self.authority.liveness.start()
+        self.portal = None
+        if portal is not None:
+            from .portal import OperatorPortal
+
+            self.portal = OperatorPortal(self, portal)
 
     def close(self):
+        if self.portal is not None:
+            self.portal.close()
         if self.authority.liveness is not None:
             self.authority.liveness.close()
         if self.native_driver is not None:
@@ -179,6 +188,13 @@ class Context:
         if isinstance(identity, SettlementHost):
             if method != "POST" or self.settlement is None:
                 raise Fault(404, "route_not_available")
+            if (
+                path == "/v1/host/portal/inventory"
+                and self.portal is not None
+                and identity == self.settlement.peer
+            ):
+                exact(body, set())
+                return {"schema": "openbexi.host-portal/1", "result": self.portal.host_inventory()}
             if path.startswith("/v1/host/handoff/") and self.authority.live_handoff is not None:
                 return {
                     "schema": self.authority.live_handoff.SCHEMA,
@@ -269,6 +285,8 @@ class Context:
             result["status"] = "ready"
             result["subject"] = actor.subject
             result["permissions"] = sorted(actor.permissions)
+            if self.portal is not None:
+                result["portal"] = self.portal.metadata
             if self.assigned_launch is not None:
                 result["native_launch"] = {
                     "execution:start",
@@ -296,13 +314,31 @@ class Context:
             if self.catalog is None:
                 raise Fault(404, "source_catalog_unconfigured")
             result = self.catalog.metadata()
+        elif action.startswith("monitor."):
+            result = self.authority.monitors.handle(actor.subject, action, request["payload"])
+        elif action == "execution.detail":
+            from .portal_views import execution_detail
+
+            result = execution_detail(self, actor.subject, request["payload"])
+        elif action in PORTAL_METHODS:
+            if self.portal is None:
+                raise Fault(404, "schedule_unavailable")
+            result = self.portal.handle(
+                actor, action, request["idempotency_key"], request["payload"]
+            )
+        elif self.portal is not None and (
+            action in PUBLIC_LAUNCH_METHODS or action in {"execution.reserve", "execution.start"}
+        ):
+            raise Fault(403, "schedule_required")
         elif action == "execution.list":
             result = self.authority.list_executions(
                 actor.subject, assigned_launch=self.assigned_launch is not None
             )
         elif action == "execution.events":
             result = self.store.execution_events(
-                request["payload"]["after_sequence"], request["payload"]["limit"]
+                request["payload"]["after_sequence"],
+                request["payload"]["limit"],
+                subject=actor.subject,
             )
         elif action in PUBLIC_LAUNCH_METHODS and self.assigned_launch is not None:
             result = self.assigned_launch.controller(
@@ -417,6 +453,17 @@ class Listener:
             action, payload = "source.catalog", {}
         elif method == "GET" and resource == "executions":
             action, payload = "execution.list", {}
+        elif method == "POST" and resource == "portal":
+            exact(body, {"method", "payload"})
+            action, payload = body["method"], body["payload"]
+            if not isinstance(action, str) or action not in PORTAL_METHODS:
+                raise Fault(404, "method_not_available")
+            if (
+                PORTAL_METHODS[action] == "schedule:write"
+                and context_id not in self.native_launch_contexts
+            ):
+                raise Fault(403, "native_launch_unavailable")
+            key = identifier(one_header(headers, "Idempotency-Key"))
         elif method == "POST" and resource == "authority":
             exact(body, {"method", "payload"})
             if not isinstance(body["method"], str) or (

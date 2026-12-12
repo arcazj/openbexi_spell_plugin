@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>OpenBEXI execution workspace</title>
+    <title>OpenBEXI · Satellite operations</title>
     <link href="/workspace/app.css" rel="stylesheet" />
     <script type="module" src="/workspace/app.js"></script>
   </head>
@@ -13,36 +13,55 @@
       ><button id="connection">Disconnect</button>
     </header>
     <main>
-      <h1>Execution workspace</h1>
+      <h1>Satellite operations</h1>
       <div class="toolbar">
-        <label>Context<select id="context"></select></label
+        <label>Satellite<select id="context"></select></label
         ><button id="refresh">Refresh</button
         ><span role="status" id="stream"></span>
       </div>
       <p role="alert" id="notice"></p>
-      <section>
-        <h2>Procedures</h2>
-        <div class="toolbar">
-          <select id="procedures" aria-label="Approved procedure"></select
-          ><button id="reserve">Reserve</button>
-        </div>
-      </section>
-      <section>
-        <h2>Executions</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Procedure</th>
-                <th>Controller</th>
-                <th>Control state</th>
-                <th>Pending request</th>
-                <th>Native result</th>
-              </tr>
-            </thead>
-            <tbody id="executions"></tbody>
-          </table>
-        </div>
+      <nav id="portal-nav" aria-label="Workspace" hidden>
+        <button id="to-portal">Portal</button
+        ><button id="to-timeline">Timeline</button
+        ><button id="to-dss">DSS</button>
+      </nav>
+      <div id="portal-home">
+        <section>
+          <h2>Procedures</h2>
+          <div class="toolbar">
+            <select id="procedures" aria-label="Approved procedure"></select
+            ><button id="reserve">Reserve</button>
+            <button id="now" hidden>Start now</button
+            ><button id="schedule" hidden>Schedule</button>
+          </div>
+        </section>
+        <section>
+          <h2>Executions</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Procedure</th>
+                  <th>Controller</th>
+                  <th>Control state</th>
+                  <th>Pending request</th>
+                  <th>Native result</th>
+                  <th>Monitors</th>
+                </tr>
+              </thead>
+              <tbody id="executions"></tbody>
+            </table>
+          </div>
+          <div class="controls" id="open-views" hidden>
+            <button id="open-control">Open SPELL – Control</button
+            ><button id="open-monitor">Open SPELL – Monitor</button>
+          </div>
+        </section>
+      </div>
+      <section id="spell-panel">
+        <h2 id="procedure-title">SPELL controls</h2>
+        <p id="exec-role" role="status"></p>
+        <p id="native-progress"></p>
         <div class="controls">
           <button id="rebind">Reconnect control</button
           ><button id="claim">Request control</button
@@ -57,12 +76,206 @@
           ><button id="close">Close execution</button>
           <button id="viewprompt" hidden>View prompt</button>
         </div>
+        <button id="leave-monitor" hidden>Leave monitoring</button>
+        <p id="monitor-prompt"></p>
+        <label id="source-label" hidden
+          >Source<select id="source-file"></select
+        ></label>
+        <pre id="source-code"></pre>
+        <label id="audit-label" hidden
+          >ASRUN<select id="audit-file"></select
+        ></label>
+        <pre id="asrun"></pre>
+        <button id="export-asrun" hidden>Download ASRUN</button>
+      </section>
+      <section id="timeline-panel" hidden>
+        <h2>Procedure timeline</h2>
+        <div class="toolbar">
+          <button id="timeline-fit">Fit to schedule</button
+          ><button id="timeline-today">Today</button>
+          <label
+            >View<select id="timeline-zoom">
+              <option value="6">6 hours</option>
+              <option value="24">Day</option>
+              <option value="168">Week</option>
+            </select></label
+          >
+          <label
+            >Snap<select id="timeline-snap">
+              <option value="1">1 second</option>
+              <option value="60">1 minute</option>
+              <option value="300">5 minutes</option>
+            </select></label
+          >
+          <label
+            >From (UTC)<input id="range-from" type="datetime-local" step="1"
+          /></label>
+          <label
+            >Until (UTC)<input id="range-to" type="datetime-local" step="1"
+          /></label>
+          <button id="range-apply">Apply range</button>
+          <button id="new-booking">Schedule procedure</button
+          ><button id="export-plan">Export schedule</button>
+        </div>
+        <div id="timeline-chart" aria-label="Schedule timeline in UTC"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Procedure</th>
+                <th>Requested (UTC)</th>
+                <th>Scheduled (UTC)</th>
+                <th>Actual (UTC)</th>
+                <th>State</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="bookings"></tbody>
+          </table>
+        </div>
+        <output id="booking-history"></output>
+        <details>
+          <summary>Scenario drafts</summary>
+          <label>Scenario<select id="scenario-choice"></select></label
+          ><button id="scenario-load">Load draft</button>
+          <button id="scenario-generate">Generate CMD / RNG / INFO draft</button
+          ><label
+            >Import JSON<input
+              id="import-plan"
+              type="file"
+              accept=".json,application/json"
+          /></label>
+          <pre id="draft"></pre>
+          <button id="use-draft" disabled>
+            Use selected draft in schedule form</button
+          ><select id="draft-row" aria-label="Draft session"></select>
+        </details>
+      </section>
+      <section id="dss-panel" hidden>
+        <h2 id="dss-title">DSS</h2>
+        <p id="dss-status" role="status"></p>
+        <div class="controls">
+          <button id="dss-refresh">Refresh DSS</button
+          ><button id="dss-pause">Pause clock</button
+          ><button id="dss-step">Step clock</button
+          ><button id="dss-resume">Resume clock</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Telemetry</th>
+              <th>Value</th>
+              <th>Unit</th>
+              <th>Quality</th>
+            </tr>
+          </thead>
+          <tbody id="telemetry"></tbody>
+        </table>
       </section>
       <section>
         <h2>Recent activity</h2>
         <ol id="activity"></ol>
       </section>
     </main>
+    <dialog id="booking-dialog">
+      <h2 id="booking-title">Schedule procedure</h2>
+      <form id="booking-form">
+        <label>Procedure<select id="plan-procedure" required></select></label>
+        <label
+          >Start mode<select id="plan-mode">
+            <option value="at">Absolute UTC</option>
+            <option value="delay">Relative delay</option>
+            <option value="now">Immediate</option>
+          </select></label
+        >
+        <label
+          >Requested time (UTC +00:00)<input
+            id="plan-time"
+            type="datetime-local"
+            step="1"
+        /></label>
+        <label
+          >Delay (minutes)<input
+            id="plan-delay"
+            type="number"
+            min="0"
+            value="5"
+            step="any"
+        /></label>
+        <label
+          >Duration (minutes)<input
+            required
+            id="plan-duration"
+            type="number"
+            min="0.02"
+            value="10"
+            step="any"
+        /></label>
+        <label
+          >Start tolerance (minutes)<input
+            required
+            id="plan-tolerance"
+            type="number"
+            min="0"
+            value="0"
+            step="any"
+        /></label>
+        <label
+          >Earliest start (UTC +00:00)<input
+            id="plan-earliest"
+            type="datetime-local"
+            step="1"
+        /></label>
+        <label
+          >Latest start (UTC +00:00)<input
+            id="plan-latest"
+            type="datetime-local"
+            step="1"
+        /></label>
+        <label
+          >Latest end (UTC +00:00)<input
+            id="plan-end"
+            type="datetime-local"
+            step="1"
+        /></label>
+        <label
+          >Priority (1 is highest)<input
+            id="plan-priority"
+            type="number"
+            min="1"
+            max="99"
+            value="50"
+            required
+        /></label>
+        <label
+          >Activity<select id="plan-type">
+            <option>CMD</option>
+            <option>RNG</option>
+            <option>INFO</option>
+          </select></label
+        >
+        <label>DNM service<select id="plan-service"></select></label
+        ><label>Unary resource<select id="plan-resource"></select></label>
+        <label
+          ><input type="checkbox" id="plan-exclusive" checked /> Exclusive
+          resource</label
+        >
+        <label
+          ><input type="checkbox" id="plan-auto" checked /> Adjust within the
+          time window</label
+        >
+        <label>Predecessor<select id="plan-after"></select></label>
+        <button type="button" id="plan-next" hidden>
+          Use next available time
+        </button>
+        <p id="preview-result" role="status"></p>
+        <div class="controls">
+          <button type="button" id="preview">Preview</button
+          ><button type="submit">Confirm booking</button
+          ><button type="button" id="cancel-form">Close</button>
+        </div>
+      </form>
+    </dialog>
     <dialog id="nativeprompt" aria-labelledby="prompttext">
       <h2 id="prompttext"></h2>
       <label

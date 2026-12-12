@@ -1,3 +1,4 @@
+import { operatorPortal } from "./operator.js";
 const byId = (id) => document.getElementById(id);
 const commands = {
   run: "CMD_RUN",
@@ -11,7 +12,7 @@ const controllers = new Map(),
   cursors = new Map();
 let connected = false,
   busy = false,
-  refreshing = false,
+  refreshing = null,
   generation = 0,
   socket = null;
 let health = {},
@@ -39,7 +40,22 @@ async function api(path, body, key) {
   }
   if (key) options.headers["Idempotency-Key"] = key;
   const response = await fetch("/workspace/v1/" + path, options);
-  if (!response.ok) throw new Error("Gateway returned " + response.status);
+  if (!response.ok) {
+    const code = (await response.json().catch(() => ({}))).error;
+    const labels = {
+      dss_unavailable:
+        "DSS is unavailable. Refresh the simulator when it reconnects.",
+      monitoring_full: "Monitoring full (2 of 2)",
+      schedule_revision_conflict: "Schedule changed. Refresh before editing.",
+      dss_stale: "DSS epoch or revision changed. Refresh the simulator.",
+      dss_outcome_uncertain: "DSS outcome uncertain. Check its recorded state.",
+      schedule_owner_required: "Only the booking owner can do that.",
+      invalid_schedule: "Invalid time, window or resource.",
+      dss_action_unavailable:
+        "This action is unavailable for this simulator clock.",
+    };
+    throw new Error(labels[code] || "Gateway returned " + response.status);
+  }
   const data = await response.json();
   if (data.schema !== "openbexi.listener/1")
     throw new Error("Gateway protocol differs");
@@ -243,6 +259,7 @@ function render() {
       row.control_state,
       row.pending_claim?.requester || "",
       row.native_root_result || "",
+      String(row.monitor_count ?? 0) + " of 2",
     ]) {
       const cell = document.createElement("td");
       cell.textContent = value;
@@ -251,13 +268,14 @@ function render() {
     return tr;
   });
   byId("executions").replaceChildren(...rows);
+  portal.render();
   buttons();
 }
 async function refresh() {
-  if (!connected || refreshing || !current()) return;
+  if (!connected || refreshing === generation || !current()) return;
   const context = current(),
     stamp = generation;
-  refreshing = true;
+  refreshing = stamp;
   try {
     const checked = (await api(endpoint(context, "health"))).result;
     const list = (await api(endpoint(context, "executions"))).result.executions;
@@ -287,7 +305,7 @@ async function refresh() {
       render();
     }
   } finally {
-    refreshing = false;
+    if (refreshing === stamp) refreshing = null;
   }
 }
 function startStream() {
@@ -364,6 +382,7 @@ async function connect() {
   startStream();
 }
 async function disconnect() {
+  await portal.depart();
   connected = false;
   generation++;
   if (socket) {
@@ -523,6 +542,31 @@ async function invoke(action) {
     buttons();
   }
 }
+const portal = operatorPortal({
+  snapshot: () => ({
+    connected,
+    context: current(),
+    health,
+    catalog,
+    executions,
+    row: selectedRow(),
+  }),
+  call: (context, method, payload, key) =>
+    api(
+      endpoint(context, "portal"),
+      { method, payload },
+      key || crypto.randomUUID(),
+    ).then((x) => x.result),
+  session,
+  remember,
+  refresh,
+  setSelected: (id) => {
+    selected = id;
+    render();
+  },
+  hasProof: (context, id) => controllers.has(identity(context, id)),
+  act,
+});
 byId("dismissprompt").onclick = clearPrompt;
 byId("nativeprompt").oncancel = clearPrompt;
 byId("promptchoices").onchange = buttons;
@@ -543,6 +587,7 @@ for (const id of [
   byId(id).onclick = () => invoke(id);
 }
 byId("context").onchange = async () => {
+  await portal.depart();
   generation++;
   selected = "";
   health = {};

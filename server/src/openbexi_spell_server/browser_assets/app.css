@@ -10,6 +10,107 @@
 * {
   box-sizing: border-box;
 }
+[hidden] {
+  display: none !important;
+}
+#portal-nav {
+  display: flex;
+  gap: 0.4rem;
+  margin: 1.2rem 0;
+  border-bottom: 1px solid #8fa9ab;
+}
+#portal-nav button {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+}
+#portal-nav button[aria-current="page"] {
+  border-bottom-color: #13816f;
+  font-weight: 700;
+}
+#now:not(:disabled),
+#booking-form button[type="submit"] {
+  color: white;
+  background: #086356;
+}
+input,
+dialog {
+  font: inherit;
+  color: inherit;
+}
+dialog {
+  max-width: min(46rem, 94vw);
+  max-height: 90vh;
+  border: 1px solid #899ea0;
+  border-radius: 0.55rem;
+  padding: 1.5rem;
+}
+dialog::backdrop {
+  background: rgb(13 32 42 / 58%);
+}
+#booking-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.75rem 1rem;
+}
+#booking-form input:not([type="checkbox"]) {
+  width: 100%;
+  padding: 0.48rem;
+  border: 1px solid #a6b7b7;
+  border-radius: 0.3rem;
+}
+#booking-form label:has([type="checkbox"]) {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+#booking-form .controls,
+#preview-result {
+  grid-column: 1/-1;
+}
+#timeline-chart {
+  margin: 1.25rem 0;
+  overflow: hidden;
+}
+#timeline-chart canvas {
+  max-width: 100%;
+  display: block;
+}
+.axis-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+pre,
+#booking-history {
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 26rem;
+  font:
+    0.86rem/1.55 "IBM Plex Mono",
+    Consolas,
+    monospace;
+}
+pre:not(:empty),
+#booking-history:not(:empty) {
+  display: block;
+  padding: 0.8rem 1rem;
+  border: 1px solid #a6b7b7;
+  border-radius: 0.3rem;
+}
+.current-line {
+  background: #f6d78c;
+  color: #182729;
+  font-weight: 700;
+}
+#bookings button {
+  margin: 0.1rem 0.2rem;
+}
+details {
+  margin-top: 1.25rem;
+}
 body {
   margin: 0;
 }

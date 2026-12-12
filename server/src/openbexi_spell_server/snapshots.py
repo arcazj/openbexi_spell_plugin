@@ -314,6 +314,7 @@ class SnapshotCatalog:
         if type(config) is not dict or not 1 <= len(config) <= 64:
             raise ValueError("One to 64 approved procedures required")
         self.entries: dict = {}
+        self.repositories: dict = {}
         self.aliases: dict[str, str] = {}
         seen = set()
         for procedure, entry in config.items():
@@ -341,6 +342,7 @@ class SnapshotCatalog:
                 raise ValueError("A source entrypoint cannot have two logical identities")
             seen.add(binding)
             manifest = git_manifest(entry["repository"], entry["revision"], entry["entrypoint"])
+            self.repositories[procedure] = entry["repository"]
             self.entries[procedure] = dict(
                 manifest=canonical(manifest),
                 source_revision=entry["revision"],
