@@ -63,7 +63,14 @@ class OperatorPortal:
                 binding = json.loads(item.pop("start_binding") or "{}")
                 item["runtime_epoch"] = binding.get("request_id")
                 rows.append(item)
-            return {"executions": rows}
+            unused = [
+                r[0]
+                for r in store.db.execute(
+                    "SELECT slot FROM workers w WHERE spent=0 AND NOT EXISTS "
+                    "(SELECT 1 FROM executions e WHERE e.worker_slot=w.slot)"
+                )
+            ]
+            return {"executions": rows, "unused_slots": unused}
 
     def handle(self, actor, action, key, payload):
         if action == "schedule.simulate":

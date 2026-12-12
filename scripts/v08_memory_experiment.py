@@ -16,7 +16,8 @@ PREIMAGES = {
     # Includes the Context's bounded executor-info log storage and the frozen helper.
     "host_runtime/build_admission_context.py": "fa51be188d92765bdf041a5e72c6bfd27ba5312762bba8c35d88ad3e3f0bdb7d",
     "host_runtime/python/native.py": "90bbfa4c2e3ee135a5b0afe94d71246427c88bbd41b69231ea000c5c06f829a6",
-    "scripts/qualify_v08_native_launch.py": "4e0da32eb52e114bbf7ed8322f7eb44cd98a4067a06047ffb1ee81fdd58d77b9",
+    # The original compressed runtime may also be supplied by its verified local path.
+    "scripts/qualify_v08_native_launch.py": "9bf26b68a7c09b67e5610d7ebb67c99dcde17661472a02b3c932a57bf48440b4",
     "scripts/v08_native_consumption.py": "1d1cac580885d181c7e86bd3d7dc81926f18e193c38b607048194ed6b5482ec8",
     "scripts/v08_resource_probe.py": "9c22753ab4e638ef0658c4286fd32c6a79a83f269253ef6df91162528a23aea8",
     "scripts/v08_handoff_cohort.py": "d54ca70c8073f96445a30d57fd7fd5adc116e21b28657f508e07caeaea241117",
