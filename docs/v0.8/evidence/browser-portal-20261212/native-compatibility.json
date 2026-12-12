@@ -1,0 +1,71 @@
+{
+  "subject": {
+    "spell_version": "0.8.0",
+    "spell_commit": "07fa0bdcfcfa0091f8330b24ae506ce3263541c8",
+    "ide_version": "1.2.2",
+    "ide_commit": "8180b2a2cfc294f29b8327950a2e4d68b52356f0",
+    "service_image": "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+    "worker_image": "sha256:489ff81aaa52ecbf09b4281499ed00f22fdd8b19e51e133a0202f2bbb6a40413",
+    "builder_image": "sha256:509e910592dedece1d466431dff3decbcca4aca3b827ca99ada8d8ffa55bc9a8",
+    "gateway_base": "sha256:f500c700cb5714a2040064a1a9bc93e3e86ae086cdc28dc65d363161af3ba94e",
+    "wheels": {
+      "openbexi_ide-1.2.2-py3-none-any.whl": "765860bce151ea0f702b65c9c7f16f183d79524d8d3f85cc01afb73a97c30972",
+      "openbexi_spell_server-0.8.0-py3-none-any.whl": "9483c4f95ec509280cd6b5432b9984421ab4cf9ba38fd41311d472f763c56a7f"
+    }
+  },
+  "fixture_image": "sha256:5140553cc3cb872e03bd84217fbc689f2ffda6cd69899136ebf3848cacc47a30",
+  "fixture_base": "sha256:79208f72a4335dab86493d6ac3cf44ff1cd0ed7f6f0eb3a7e0bb19d477353e35",
+  "procedure_source": "72f1e5fb5d9ac1187b92441a79bee51ad425bbd7b0343e36abb3c3e1df90b5f1",
+  "execution": "e02836a6-5993-423b-9921-d4d3e1b1878a",
+  "native_status": "FINISHED",
+  "process_verified": true,
+  "worker": {
+    "Status": "running",
+    "ExitCode": 0,
+    "OOMKilled": false
+  },
+  "checks_observed": 4,
+  "checks_passed": 0,
+  "cases": {
+    "named-limit": {
+      "passed": false,
+      "error": "DriverException: Unqualified telemetry modifier: Limits ( unknown )",
+      "original_check": "named:positive",
+      "original_source": "65d1d517fa6bf8be55940c966aef557ad7481528bc658fe1e478e0298029ca85"
+    },
+    "ranging": {
+      "passed": false,
+      "error": "TypeError: bad argument type for built-in operation",
+      "original_check": "dual:positive",
+      "original_source": "6007b85af6bdddb3b8ede2a6aac4c4051ad40af915e55adb162e73b203d89ab0"
+    },
+    "memory": {
+      "passed": false,
+      "error": "DriverException: DSS driver RPC failed ( StatusCode.FAILED_PRECONDITION )",
+      "original_check": "json-golden",
+      "original_source": "c56b7ddd864ab3320a3b0e67c78a89fd21ce3a910e090adc4127486bdc9ddefd"
+    },
+    "scheduled-command": {
+      "passed": false,
+      "error": "DriverException: DSS driver RPC failed ( StatusCode.FAILED_PRECONDITION )",
+      "original_check": "Time:positive",
+      "original_source": "ae2e88a6becaca7ebe235fd6e2c9aa0d653a60f2c54f0d7d3b3a0aee3abd4d1b"
+    }
+  },
+  "evidence_sha256": {
+    "attempt.json": "3abfa24d281bd37270959daf006e5fc62ba1f479495c3a33ef8a0f9e0f5c0371",
+    "raw/checks.json": "990ad909eebbc75b2422506cf1445a65f7b684ed91d4617ffd19c8c1a1be1433",
+    "raw/native-runtime.json": "caf98e1a3fcffbb0aa4498ec5b232e0a615383c631ee8d0a0e39be45125ef9a4",
+    "context-driver.json": "95425a6f0d313b05ac88fe3b20132f3b0f64825db426d9243e3a957f48c9e657",
+    "simulator-ledger.json": "949043c9116d1b418a9fb057bce51a69f0a0c32fb686a115ff60fb4ee6b62644"
+  },
+  "historical_matrix": {
+    "rows": 763,
+    "passed_across_historical_builds": 332,
+    "failed": 27,
+    "incomplete": 404,
+    "direct_ids_on_november_frozen_pair": 159,
+    "reconstructed_rollup_sha256": "7dfad6e6a50cbc8af77f7c1aa89e1f46b55f83ff362971c050a93b3d824fc193",
+    "ledger": "../qualification-20261122/compatibility-final-outcomes.json"
+  }
+}

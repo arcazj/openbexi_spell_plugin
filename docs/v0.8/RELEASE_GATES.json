@@ -6,83 +6,111 @@
     "condition": "Full mandatory acceptance criteria pass at the exact SPELL and companion IDE source identities; no further routine publication confirmation required",
     "production_migration_authorized": false
   },
+  "browser_portal_candidate": {
+    "subjects": {
+      "spell_version": "0.8.0",
+      "spell_commit": "07fa0bdcfcfa0091f8330b24ae506ce3263541c8",
+      "ide_version": "1.2.2",
+      "ide_commit": "8180b2a2cfc294f29b8327950a2e4d68b52356f0",
+      "service_image": "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+      "worker_image": "sha256:489ff81aaa52ecbf09b4281499ed00f22fdd8b19e51e133a0202f2bbb6a40413",
+      "builder_image": "sha256:509e910592dedece1d466431dff3decbcca4aca3b827ca99ada8d8ffa55bc9a8",
+      "gateway_base": "sha256:f500c700cb5714a2040064a1a9bc93e3e86ae086cdc28dc65d363161af3ba94e",
+      "wheels": {
+        "openbexi_ide-1.2.2-py3-none-any.whl": "765860bce151ea0f702b65c9c7f16f183d79524d8d3f85cc01afb73a97c30972",
+        "openbexi_spell_server-0.8.0-py3-none-any.whl": "9483c4f95ec509280cd6b5432b9984421ab4cf9ba38fd41311d472f763c56a7f"
+      }
+    },
+    "browser_operator_workflow": "PASS",
+    "full_release": "HOLD",
+    "receipt": "docs/v0.8/evidence/browser-portal-20261212/qualification.json",
+    "policy": {
+      "per_execution": {
+        "controller_users": 1,
+        "monitor_users": 2
+      },
+      "distinct_concurrent_procedures": 10,
+      "competing_starts_same_procedure": 100
+    },
+    "historical_20261122": "docs/v0.8/evidence/qualification-20261122/qualification.json"
+  },
   "gates": {
     "services": {
       "qualified": false,
       "receipt": null,
-      "reason": "Complete the outstanding Listener partition, multi-Context isolation and concurrent alias/version cases on the supported deployment.",
       "status": "NOT RUN",
-      "evidence": "docs/v0.8/evidence/qualification-20261122/qualification.json"
+      "reason": "Two satellite Contexts and admission passed. The full Listener partition, stale registry and concurrent alias/version matrix remains open.",
+      "evidence": "docs/v0.8/evidence/browser-portal-20261212/qualification.json"
     },
     "native_family": {
       "qualified": false,
       "receipt": null,
-      "reason": "Correct sustained growth on the original instrumented workload and verify both five-minute scenarios. Run both original one-hour scenarios when their five-minute prerequisites pass.",
       "status": "FAIL",
-      "evidence": "docs/v0.8/evidence/qualification-20261122/qualification.json"
+      "reason": "The original native acceptance prerequisites failed on the candidate. Both original one-hour scenarios require passing five-minute runs with complete process and resource evidence.",
+      "evidence": "docs/v0.8/evidence/browser-portal-20261212/qualification.json"
     },
     "compatibility": {
       "qualified": false,
       "receipt": null,
-      "reason": "Correct the reproduced adapter behaviors and finish the four inherited dimensions for the remaining IDs. Rerun affected rows on the intended delivery pair.",
       "status": "FAIL",
-      "evidence": "docs/v0.8/evidence/qualification-20261122/qualification.json"
+      "reason": "All four preserved negative adapter cases failed again with the delivered worker and client. Complete all four original dimensions for every one of the 763 requirements.",
+      "evidence": "docs/v0.8/evidence/browser-portal-20261212/qualification.json"
     },
     "driver_faults": {
       "qualified": false,
       "receipt": null,
-      "reason": "Demonstrate reliable original deadlines and complete deployed TC/ack/TM, recovery, isolation and uncertain-outcome oracles on the delivered driver and independent DSS.",
       "status": "FAIL",
-      "evidence": "docs/v0.8/evidence/qualification-20261122/qualification.json"
+      "reason": "The two-second command bursts failed again. Verify the original deadlines, on-time acknowledgments and uncertain-effect recovery on the delivered driver under the required concurrent load.",
+      "evidence": "docs/v0.8/evidence/browser-portal-20261212/qualification.json"
     },
     "ide_browser": {
       "qualified": false,
       "receipt": null,
-      "reason": "The user must complete JetBrains onboarding in IntelliJ IDEA and PyCharm so the project-level Run and Debug checks can run. Remaining browser request/reject/expiry and multi-panel contracts need complete coverage.",
       "status": "BLOCKED",
-      "evidence": "docs/v0.8/evidence/qualification-20261122/qualification.json"
+      "reason": "The browser simulator workflow passed. Project-level IntelliJ IDEA and PyCharm Run/Debug, and the remaining desktop developer acceptance on the delivery pair, have no current receipts.",
+      "evidence": "docs/v0.8/evidence/browser-portal-20261212/qualification.json"
     },
     "compose": {
       "qualified": false,
       "receipt": null,
-      "reason": "Complete deployment-wide worker and Listener loss, egress isolation, and uncertain command-effect settlement on the delivered Compose topology. The local independent-simulator read outage has a separate scope.",
       "status": "NOT RUN",
-      "evidence": "docs/v0.8/evidence/qualification-20261122/qualification.json"
+      "reason": "The live Compose operator and capacity profiles passed. Complete the deployment-wide Listener/worker loss and egress-denial matrix, durable storage restore and native TC-effect settlement.",
+      "evidence": "docs/v0.8/evidence/browser-portal-20261212/qualification.json"
     },
     "kubernetes": {
       "qualified": false,
       "receipt": null,
-      "reason": "Provide a representative cluster and operator. Complete multi-host partitions and drains, admission, storage recovery, upgrade and rollback there. The observed node-off, fence and return used a single workstation.",
       "status": "BLOCKED",
-      "evidence": "docs/v0.8/evidence/qualification-20261122/qualification.json"
+      "reason": "The available KinD nodes share one Docker host. A representative enforced-NetworkPolicy cluster, multi-host faults, admission, drain and upgrade evidence are outstanding.",
+      "evidence": "docs/v0.8/evidence/browser-portal-20261212/qualification.json"
     },
     "recovery": {
       "qualified": false,
       "receipt": null,
-      "reason": "Complete representative multi-node storage restoration, authority fencing and independent DSS uncertain-effect recovery on the target deployment.",
       "status": "BLOCKED",
-      "evidence": "docs/v0.8/evidence/qualification-20261122/qualification.json"
+      "reason": "Scheduler restart, controller fencing and public DSS outage passed locally. Verify independent multi-host state restoration, authority fencing and native effect settlement.",
+      "evidence": "docs/v0.8/evidence/browser-portal-20261212/qualification.json"
     },
     "security": {
       "qualified": false,
       "receipt": null,
-      "reason": "An independent reviewer must assess the implemented system and the exposure of outstanding advisories. The release owner must explicitly decide any proposed risk exceptions.",
       "status": "BLOCKED",
-      "evidence": "docs/v0.8/evidence/qualification-20261122/qualification.json"
+      "reason": "Independent implemented-system review and release-owner disposition of outstanding advisories are pending for these images.",
+      "evidence": "docs/v0.8/evidence/browser-portal-20261212/qualification.json"
     },
     "ci": {
       "qualified": false,
       "receipt": null,
-      "reason": "Require all mandatory jobs and supported integration surfaces on the identified delivery pair within their original limits.",
       "status": "FAIL",
-      "evidence": "docs/v0.8/evidence/qualification-20261122/qualification.json"
+      "reason": "The full Linux regression exceeded the original 600-second budget and returned failures. Hosted mandatory jobs on the local candidate pair remain outstanding.",
+      "evidence": "docs/v0.8/evidence/browser-portal-20261212/qualification.json"
     },
     "packaging": {
       "qualified": false,
       "receipt": null,
-      "reason": "Independent risk review and the remaining mandatory gates must pass before tagging, publishing and verifying fresh stable downloads.",
       "status": "BLOCKED",
-      "evidence": "docs/v0.8/evidence/qualification-20261122/qualification.json"
+      "reason": "Installed wheel hashes and offline assets passed locally. Fresh stable distribution and release publication require every mandatory gate and the independent review.",
+      "evidence": "docs/v0.8/evidence/browser-portal-20261212/qualification.json"
     }
   },
   "historical_gate_reasons_before_3c1951e": {

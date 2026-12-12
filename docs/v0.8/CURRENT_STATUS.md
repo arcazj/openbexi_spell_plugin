@@ -1,5 +1,9 @@
 # Current qualification status
 
+## December browser portal
+
+**Browser operator workflow — PASS. Full SPELL release — HOLD.** The candidate pairs SPELL 0.8.0 at `07fa0bdc` with IDE 1.2.2 at `8180b2a2`. The Windows Edge and Chrome runs used the same gateway image as the installed simulator deployment. The two-monitor ceiling, controller transfer, relative and absolute starts, capacity, conflicting bookings and DSS recovery have separate receipts. Multi-host recovery, independent review, the full native compatibility matrix and the original sustained gates remain open. [December qualification report](evidence/browser-portal-20261212/README.md)
+
 ## November 22 joint execution
 
 **Hold the release.** The tested candidate is IDE 1.2.2 (`fadac70d`) and SPELL 0.8.0 (`47e0cb37`). The installed Windows owner and observer saw native completion, and the browser retained the original root and child through explicit handoff and reconnect. The original five-minute sanitizer runs exceeded 64 MiB. Complete native evidence covers 332/763 inherited requirements across the dated builds. [Exact tests and remaining gates](evidence/qualification-20261122/README.md)

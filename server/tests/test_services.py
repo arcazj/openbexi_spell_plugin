@@ -381,11 +381,26 @@ def test_monitored_event_replay_is_bounded_scoped_and_redacted(cluster, pki):
     server = cluster["listener"]
     path = "/v1/contexts/A/events"
     store = cluster["stores"]["A"]
+    authority = cluster["apps"]["A"].authority
+    connection = authority.mutate("alice", "session.open", "read-session", {})["connection_id"]
+    execution = authority.mutate(
+        "alice",
+        "execution.reserve",
+        "read-reservation",
+        dict(
+            procedure_id="proc",
+            connection_id=connection,
+            source_revision="a" * 40,
+            source_sha256="b" * 64,
+            runtime_image="sha256:" + "c" * 64,
+            driver_binding="simulator",
+        ),
+    )["id"]
     with store.transaction():
-        store._event("EXECUTION_RESERVED", {"execution_id": str(uuid.uuid4()), "token": "SECRET"})
+        store._event("EXECUTION_RESERVED", {"execution_id": str(uuid.uuid4()), "token": "UNSEATED"})
         store._event("NATIVE_DRIVER_EVENT", {"message": "DO_NOT_LEAK", "token": "SECRET"})
-        store._event("CONTROL_OWNER_CHANGED", {"execution_id": str(uuid.uuid4()), "user": "HIDDEN"})
-        store._event("CONTROL_CLAIM_REQUESTED", {"capability": "SECRET"})
+        store._event("CONTROL_OWNER_CHANGED", {"execution_id": execution, "user": "HIDDEN"})
+        store._event("CONTROL_CLAIM_REQUESTED", {"execution_id": execution, "capability": "SECRET"})
     query = {"after_sequence": 0, "limit": 1}
     status, reply = request(server, pki["edge"]["client"], path, subject=ALICE, payload=query)
     assert status == 200
@@ -416,6 +431,7 @@ def test_monitored_event_replay_is_bounded_scoped_and_redacted(cluster, pki):
         "CONTROL_CLAIM_REQUESTED",
     ]
     assert not any(s in json.dumps(all_events) for s in ("SECRET", "DO_NOT_LEAK", "HIDDEN"))
+    assert {event["execution_id"] for event in all_events} == {execution}
     assert request(server, pki["edge"]["client"], path, subject=BOB, payload=query)[0] == 403
     assert (
         request(server, pki["edge"]["client"], "/v1/contexts/B/events", subject=BOB, payload=query)[

@@ -1,0 +1,116 @@
+{
+  "check": "recovery",
+  "project": "spell-portal-delivery",
+  "image": "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+  "browser": "158.0.4370.61",
+  "absent_controller": {
+    "booking": {
+      "actual_start": null,
+      "context": "SAT-A",
+      "duration": 2000,
+      "earliest": 1797047577946,
+      "end": 1797047579946,
+      "exclusive": false,
+      "execution_id": null,
+      "id": "f20b03af-f166-48bb-899f-dbaa3e22e54f",
+      "latest": 1797047580446,
+      "latest_end": 1797047582446,
+      "mode": "delay",
+      "owner": "alice",
+      "priority": 5,
+      "procedure": "status_check",
+      "requested": 1797047577946,
+      "resource": "Receiver-B",
+      "revision": 4,
+      "satellite": "SAT-A",
+      "sequence": 16,
+      "service": "Antenna-2",
+      "source_revision": "8a6280dfaf45444d8e1aef220d8f8f4a1b48815e",
+      "source_sha256": "adaabecba46aa498350d74724a57eec515a279a3c6baab0850821d97e1e5f46d",
+      "start": 1797047577946,
+      "state": "Missed",
+      "time": 6500,
+      "tolerance": 2500,
+      "type": "INFO"
+    },
+    "changes": [
+      {
+        "at": 1797047580816,
+        "note": "start window expired",
+        "revision": 4,
+        "state": "Missed",
+        "times": {
+          "actual_end": null,
+          "actual_start": null,
+          "end": 1797047579946,
+          "execution_id": null,
+          "requested": 1797047577946,
+          "start": 1797047577946
+        }
+      },
+      {
+        "at": 1797047578007,
+        "note": "Waiting for controller",
+        "revision": 3,
+        "state": "Waiting for controller",
+        "times": {
+          "actual_end": null,
+          "actual_start": null,
+          "end": 1797047579946,
+          "execution_id": null,
+          "requested": 1797047577946,
+          "start": 1797047577946
+        }
+      },
+      {
+        "at": 1797047571447,
+        "note": "schedule.edit",
+        "revision": 2,
+        "state": "Booked",
+        "times": {
+          "actual_end": null,
+          "actual_start": null,
+          "end": 1797047579946,
+          "execution_id": null,
+          "requested": 1797047577946,
+          "start": 1797047577946
+        }
+      },
+      {
+        "at": 1797047571271,
+        "note": "schedule.create",
+        "revision": 1,
+        "state": "Booked",
+        "times": {
+          "actual_end": null,
+          "actual_start": null,
+          "end": 1797047579770,
+          "execution_id": null,
+          "requested": 1797047577770,
+          "start": 1797047577770
+        }
+      }
+    ]
+  },
+  "outage": {
+    "read": [
+      503,
+      "dss_unavailable"
+    ],
+    "step": [
+      503,
+      "dss_outcome_uncertain"
+    ],
+    "before": {
+      "epoch": "epoch-b5f2a8630a6130ace84272693434accf67f9e4666b37f3a08549806512c98094",
+      "revision": 4,
+      "tick": 0
+    },
+    "after": {
+      "epoch": "epoch-b5f2a8630a6130ace84272693434accf67f9e4666b37f3a08549806512c98094",
+      "revision": 4,
+      "tick": 0
+    }
+  },
+  "verdict": "PASS"
+}

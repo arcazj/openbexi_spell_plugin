@@ -368,6 +368,9 @@ def test_duplicate_completion_is_exactly_idempotent_and_changed_evidence_conflic
 
 
 def test_observers_see_terminal_lifecycle_without_host_evidence_or_capabilities(ledger, pki):
+    ledger["app"].authority.monitors.handle(
+        "bob", "monitor.join", {"execution_id": ledger["execution"]["id"]}
+    )
     NativePauseBarrier(ledger["app"].authority)
     assert accept(ledger)[0]["state"] == "PAUSING"
     fence = begin(ledger, pki)

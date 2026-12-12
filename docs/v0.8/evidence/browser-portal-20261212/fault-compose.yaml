@@ -1,0 +1,5 @@
+services:
+  context-a:
+    entrypoint: [python, -I, /opt/qualification/fault_context.py]
+    volumes:
+      - ../openbexi_spell_plugin/docs/v0.8/evidence/browser-portal-20261212/fault_context.py:/opt/qualification/fault_context.py:ro

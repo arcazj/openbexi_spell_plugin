@@ -1,0 +1,1539 @@
+{
+  "check": "capacity",
+  "project": "spell-portal-delivery",
+  "image": "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+  "browser": "158.0.4370.61",
+  "booking_ids": [
+    "19713ae8-c340-49c9-b67c-7daca6ece6c0",
+    "913524a2-a513-43ee-ac25-de34c313f187",
+    "8ed14691-2611-4034-8bf4-4b2a5fcab248",
+    "f718e97c-1b0e-41b4-81ce-9d41e972192c",
+    "9fdee108-ab98-4d2d-a29e-9972f0d4a309",
+    "25b6b3d4-5ee6-419d-b114-3a437fc48c29",
+    "f01356b4-97df-41ca-bce2-42a8505a2fd1",
+    "b262b0be-2020-4b92-bc66-72f59d03a5e6",
+    "32425887-b392-4bd3-ae44-883039c8cf5f",
+    "d059b2dd-7a84-415d-8882-0786a4910eab"
+  ],
+  "last_states": {
+    "qualification_01": "FINISHED",
+    "qualification_02": "FINISHED",
+    "qualification_03": "FINISHED",
+    "qualification_04": "FINISHED",
+    "qualification_05": "FINISHED",
+    "qualification_06": "FINISHED",
+    "qualification_07": "FINISHED",
+    "qualification_08": "FINISHED",
+    "qualification_09": "FINISHED",
+    "qualification_10": "FINISHED"
+  },
+  "peak": {
+    "count": 10,
+    "at_ms": 1797047494841,
+    "executions": [
+      "4d235a79-ab0e-45ac-b789-99d683bb6e67",
+      "d677ed8e-3633-438c-82fd-3e6553acc468",
+      "090a1a36-79fd-4d9e-8063-cdacbba776f0",
+      "82499c0c-86a1-486e-8056-3f2f1d471368",
+      "ae491ccf-f40b-4a54-873c-bd8b21ccd160",
+      "ea74040b-e97a-45a0-b4db-c686125aa0ae",
+      "0c12ed4d-2887-4e81-86d2-34b186e2156a",
+      "d3885c57-bbc9-4717-a708-f402efd5cb78",
+      "d066dc08-3068-49ba-980a-615ac51e4656",
+      "5069cb0f-d7bc-4cf7-a445-0fa84967cae0"
+    ]
+  },
+  "histories": [
+    {
+      "booking": {
+        "actual_end": 1797047503353,
+        "actual_start": 1797047488169,
+        "admitted_at": 1797047482817,
+        "claimed_at": 1797047482285,
+        "context": "SAT-B",
+        "duration": 30000,
+        "earliest": 1797047482139,
+        "end": 1797047512139,
+        "exclusive": false,
+        "execution_id": "4d235a79-ab0e-45ac-b789-99d683bb6e67",
+        "id": "19713ae8-c340-49c9-b67c-7daca6ece6c0",
+        "latest": 1797047572139,
+        "latest_end": 1797047602139,
+        "mode": "at",
+        "native_result": "FINISHED",
+        "owner": "alice",
+        "priority": 20,
+        "procedure": "qualification_01",
+        "requested": 1797047482139,
+        "resource": "Receiver-B",
+        "revision": 8,
+        "satellite": "SAT-B",
+        "sequence": 3,
+        "service": "Antenna-2",
+        "source_revision": "8a6280dfaf45444d8e1aef220d8f8f4a1b48815e",
+        "source_sha256": "b46bb232e57f6cf6e7d26db9e064731c05f0c066ef372219032813c534e4e2a6",
+        "start": 1797047482139,
+        "state": "FINISHED",
+        "time": 1797047482139,
+        "tolerance": 90000,
+        "type": "INFO"
+      },
+      "changes": [
+        {
+          "at": 1797047507748,
+          "note": "native root result",
+          "revision": 8,
+          "state": "FINISHED",
+          "times": {
+            "actual_end": 1797047503353,
+            "actual_start": 1797047488169,
+            "end": 1797047512139,
+            "execution_id": "4d235a79-ab0e-45ac-b789-99d683bb6e67",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047503354,
+          "note": "native root result",
+          "revision": 7,
+          "state": "Awaiting settlement",
+          "times": {
+            "actual_end": 1797047503353,
+            "actual_start": 1797047488169,
+            "end": 1797047512139,
+            "execution_id": "4d235a79-ab0e-45ac-b789-99d683bb6e67",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047488170,
+          "note": "native Executor consumed initial RUN",
+          "revision": 6,
+          "state": "Running",
+          "times": {
+            "actual_end": null,
+            "actual_start": 1797047488169,
+            "end": 1797047512139,
+            "execution_id": "4d235a79-ab0e-45ac-b789-99d683bb6e67",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047487199,
+          "note": "initial RUN admitted",
+          "revision": 5,
+          "state": "Starting",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "4d235a79-ab0e-45ac-b789-99d683bb6e67",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482820,
+          "note": "native start admitted",
+          "revision": 4,
+          "state": "Starting",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "4d235a79-ab0e-45ac-b789-99d683bb6e67",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482317,
+          "note": "worker reserved",
+          "revision": 3,
+          "state": "Preparing",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "4d235a79-ab0e-45ac-b789-99d683bb6e67",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482289,
+          "note": "single-use start claimed",
+          "revision": 2,
+          "state": "Preparing",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": null,
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047470241,
+          "note": "schedule.create",
+          "revision": 1,
+          "state": "Booked",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": null,
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        }
+      ]
+    },
+    {
+      "booking": {
+        "actual_end": 1797047503761,
+        "actual_start": 1797047488582,
+        "admitted_at": 1797047482829,
+        "claimed_at": 1797047482294,
+        "context": "SAT-B",
+        "duration": 30000,
+        "earliest": 1797047482139,
+        "end": 1797047512139,
+        "exclusive": false,
+        "execution_id": "d677ed8e-3633-438c-82fd-3e6553acc468",
+        "id": "913524a2-a513-43ee-ac25-de34c313f187",
+        "latest": 1797047572139,
+        "latest_end": 1797047602139,
+        "mode": "at",
+        "native_result": "FINISHED",
+        "owner": "alice",
+        "priority": 20,
+        "procedure": "qualification_02",
+        "requested": 1797047482139,
+        "resource": "Receiver-B",
+        "revision": 8,
+        "satellite": "SAT-B",
+        "sequence": 4,
+        "service": "Antenna-2",
+        "source_revision": "8a6280dfaf45444d8e1aef220d8f8f4a1b48815e",
+        "source_sha256": "5bc95f39fc33a195924428b4f77cd7b484517bc31ce06f7d179bf4aa65312623",
+        "start": 1797047482139,
+        "state": "FINISHED",
+        "time": 1797047482139,
+        "tolerance": 90000,
+        "type": "INFO"
+      },
+      "changes": [
+        {
+          "at": 1797047508193,
+          "note": "native root result",
+          "revision": 8,
+          "state": "FINISHED",
+          "times": {
+            "actual_end": 1797047503761,
+            "actual_start": 1797047488582,
+            "end": 1797047512139,
+            "execution_id": "d677ed8e-3633-438c-82fd-3e6553acc468",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047503761,
+          "note": "native root result",
+          "revision": 7,
+          "state": "Awaiting settlement",
+          "times": {
+            "actual_end": 1797047503761,
+            "actual_start": 1797047488582,
+            "end": 1797047512139,
+            "execution_id": "d677ed8e-3633-438c-82fd-3e6553acc468",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047488582,
+          "note": "native Executor consumed initial RUN",
+          "revision": 6,
+          "state": "Running",
+          "times": {
+            "actual_end": null,
+            "actual_start": 1797047488582,
+            "end": 1797047512139,
+            "execution_id": "d677ed8e-3633-438c-82fd-3e6553acc468",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047487555,
+          "note": "initial RUN admitted",
+          "revision": 5,
+          "state": "Starting",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "d677ed8e-3633-438c-82fd-3e6553acc468",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482831,
+          "note": "native start admitted",
+          "revision": 4,
+          "state": "Starting",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "d677ed8e-3633-438c-82fd-3e6553acc468",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482329,
+          "note": "worker reserved",
+          "revision": 3,
+          "state": "Preparing",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "d677ed8e-3633-438c-82fd-3e6553acc468",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482299,
+          "note": "single-use start claimed",
+          "revision": 2,
+          "state": "Preparing",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": null,
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047470341,
+          "note": "schedule.create",
+          "revision": 1,
+          "state": "Booked",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": null,
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        }
+      ]
+    },
+    {
+      "booking": {
+        "actual_end": 1797047505218,
+        "actual_start": 1797047489826,
+        "admitted_at": 1797047483007,
+        "claimed_at": 1797047482365,
+        "context": "SAT-B",
+        "duration": 30000,
+        "earliest": 1797047482139,
+        "end": 1797047512139,
+        "exclusive": false,
+        "execution_id": "090a1a36-79fd-4d9e-8063-cdacbba776f0",
+        "id": "8ed14691-2611-4034-8bf4-4b2a5fcab248",
+        "latest": 1797047572139,
+        "latest_end": 1797047602139,
+        "mode": "at",
+        "native_result": "FINISHED",
+        "owner": "alice",
+        "priority": 20,
+        "procedure": "qualification_03",
+        "requested": 1797047482139,
+        "resource": "Receiver-B",
+        "revision": 8,
+        "satellite": "SAT-B",
+        "sequence": 5,
+        "service": "Antenna-2",
+        "source_revision": "8a6280dfaf45444d8e1aef220d8f8f4a1b48815e",
+        "source_sha256": "8063ec5f21df678199deab7787b5763bd22e9af06da8e38d15eeb06b9acb0f26",
+        "start": 1797047482139,
+        "state": "FINISHED",
+        "time": 1797047482139,
+        "tolerance": 90000,
+        "type": "INFO"
+      },
+      "changes": [
+        {
+          "at": 1797047508856,
+          "note": "native root result",
+          "revision": 8,
+          "state": "FINISHED",
+          "times": {
+            "actual_end": 1797047505218,
+            "actual_start": 1797047489826,
+            "end": 1797047512139,
+            "execution_id": "090a1a36-79fd-4d9e-8063-cdacbba776f0",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047505218,
+          "note": "native root result",
+          "revision": 7,
+          "state": "Awaiting settlement",
+          "times": {
+            "actual_end": 1797047505218,
+            "actual_start": 1797047489826,
+            "end": 1797047512139,
+            "execution_id": "090a1a36-79fd-4d9e-8063-cdacbba776f0",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047489827,
+          "note": "native Executor consumed initial RUN",
+          "revision": 6,
+          "state": "Running",
+          "times": {
+            "actual_end": null,
+            "actual_start": 1797047489826,
+            "end": 1797047512139,
+            "execution_id": "090a1a36-79fd-4d9e-8063-cdacbba776f0",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047488935,
+          "note": "initial RUN admitted",
+          "revision": 5,
+          "state": "Starting",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "090a1a36-79fd-4d9e-8063-cdacbba776f0",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047483009,
+          "note": "native start admitted",
+          "revision": 4,
+          "state": "Starting",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "090a1a36-79fd-4d9e-8063-cdacbba776f0",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482376,
+          "note": "worker reserved",
+          "revision": 3,
+          "state": "Preparing",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "090a1a36-79fd-4d9e-8063-cdacbba776f0",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482365,
+          "note": "single-use start claimed",
+          "revision": 2,
+          "state": "Preparing",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": null,
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047470416,
+          "note": "schedule.create",
+          "revision": 1,
+          "state": "Booked",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": null,
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        }
+      ]
+    },
+    {
+      "booking": {
+        "actual_end": 1797047507165,
+        "actual_start": 1797047491442,
+        "admitted_at": 1797047483212,
+        "claimed_at": 1797047482417,
+        "context": "SAT-B",
+        "duration": 30000,
+        "earliest": 1797047482139,
+        "end": 1797047512139,
+        "exclusive": false,
+        "execution_id": "82499c0c-86a1-486e-8056-3f2f1d471368",
+        "id": "f718e97c-1b0e-41b4-81ce-9d41e972192c",
+        "latest": 1797047572139,
+        "latest_end": 1797047602139,
+        "mode": "at",
+        "native_result": "FINISHED",
+        "owner": "alice",
+        "priority": 20,
+        "procedure": "qualification_04",
+        "requested": 1797047482139,
+        "resource": "Receiver-B",
+        "revision": 8,
+        "satellite": "SAT-B",
+        "sequence": 6,
+        "service": "Antenna-2",
+        "source_revision": "8a6280dfaf45444d8e1aef220d8f8f4a1b48815e",
+        "source_sha256": "8f95836b1e2aeb9ba6c837ea6639575f53ac03e647b465dbebd9f0395edd7a57",
+        "start": 1797047482139,
+        "state": "FINISHED",
+        "time": 1797047482139,
+        "tolerance": 90000,
+        "type": "INFO"
+      },
+      "changes": [
+        {
+          "at": 1797047510116,
+          "note": "native root result",
+          "revision": 8,
+          "state": "FINISHED",
+          "times": {
+            "actual_end": 1797047507165,
+            "actual_start": 1797047491442,
+            "end": 1797047512139,
+            "execution_id": "82499c0c-86a1-486e-8056-3f2f1d471368",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047507165,
+          "note": "native root result",
+          "revision": 7,
+          "state": "Awaiting settlement",
+          "times": {
+            "actual_end": 1797047507165,
+            "actual_start": 1797047491442,
+            "end": 1797047512139,
+            "execution_id": "82499c0c-86a1-486e-8056-3f2f1d471368",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047491442,
+          "note": "native Executor consumed initial RUN",
+          "revision": 6,
+          "state": "Running",
+          "times": {
+            "actual_end": null,
+            "actual_start": 1797047491442,
+            "end": 1797047512139,
+            "execution_id": "82499c0c-86a1-486e-8056-3f2f1d471368",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047490447,
+          "note": "initial RUN admitted",
+          "revision": 5,
+          "state": "Starting",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "82499c0c-86a1-486e-8056-3f2f1d471368",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047483213,
+          "note": "native start admitted",
+          "revision": 4,
+          "state": "Starting",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "82499c0c-86a1-486e-8056-3f2f1d471368",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482425,
+          "note": "worker reserved",
+          "revision": 3,
+          "state": "Preparing",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "82499c0c-86a1-486e-8056-3f2f1d471368",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482417,
+          "note": "single-use start claimed",
+          "revision": 2,
+          "state": "Preparing",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": null,
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047470608,
+          "note": "schedule.create",
+          "revision": 1,
+          "state": "Booked",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": null,
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        }
+      ]
+    },
+    {
+      "booking": {
+        "actual_end": 1797047503970,
+        "actual_start": 1797047488792,
+        "admitted_at": 1797047482976,
+        "claimed_at": 1797047482306,
+        "context": "SAT-B",
+        "duration": 30000,
+        "earliest": 1797047482139,
+        "end": 1797047512139,
+        "exclusive": false,
+        "execution_id": "ae491ccf-f40b-4a54-873c-bd8b21ccd160",
+        "id": "9fdee108-ab98-4d2d-a29e-9972f0d4a309",
+        "latest": 1797047572139,
+        "latest_end": 1797047602139,
+        "mode": "at",
+        "native_result": "FINISHED",
+        "owner": "alice",
+        "priority": 20,
+        "procedure": "qualification_05",
+        "requested": 1797047482139,
+        "resource": "Receiver-B",
+        "revision": 8,
+        "satellite": "SAT-B",
+        "sequence": 7,
+        "service": "Antenna-2",
+        "source_revision": "8a6280dfaf45444d8e1aef220d8f8f4a1b48815e",
+        "source_sha256": "cd5823f0637ada903fa6133e86685c14c96b15e454dbc32d5568538e2e74b42c",
+        "start": 1797047482139,
+        "state": "FINISHED",
+        "time": 1797047482139,
+        "tolerance": 90000,
+        "type": "INFO"
+      },
+      "changes": [
+        {
+          "at": 1797047508629,
+          "note": "native root result",
+          "revision": 8,
+          "state": "FINISHED",
+          "times": {
+            "actual_end": 1797047503970,
+            "actual_start": 1797047488792,
+            "end": 1797047512139,
+            "execution_id": "ae491ccf-f40b-4a54-873c-bd8b21ccd160",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047503971,
+          "note": "native root result",
+          "revision": 7,
+          "state": "Awaiting settlement",
+          "times": {
+            "actual_end": 1797047503970,
+            "actual_start": 1797047488792,
+            "end": 1797047512139,
+            "execution_id": "ae491ccf-f40b-4a54-873c-bd8b21ccd160",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047488793,
+          "note": "native Executor consumed initial RUN",
+          "revision": 6,
+          "state": "Running",
+          "times": {
+            "actual_end": null,
+            "actual_start": 1797047488792,
+            "end": 1797047512139,
+            "execution_id": "ae491ccf-f40b-4a54-873c-bd8b21ccd160",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047488198,
+          "note": "initial RUN admitted",
+          "revision": 5,
+          "state": "Starting",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "ae491ccf-f40b-4a54-873c-bd8b21ccd160",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482977,
+          "note": "native start admitted",
+          "revision": 4,
+          "state": "Starting",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "ae491ccf-f40b-4a54-873c-bd8b21ccd160",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482338,
+          "note": "worker reserved",
+          "revision": 3,
+          "state": "Preparing",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "ae491ccf-f40b-4a54-873c-bd8b21ccd160",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482311,
+          "note": "single-use start claimed",
+          "revision": 2,
+          "state": "Preparing",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": null,
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047470761,
+          "note": "schedule.create",
+          "revision": 1,
+          "state": "Booked",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": null,
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        }
+      ]
+    },
+    {
+      "booking": {
+        "actual_end": 1797047506173,
+        "actual_start": 1797047490505,
+        "admitted_at": 1797047483031,
+        "claimed_at": 1797047482391,
+        "context": "SAT-B",
+        "duration": 30000,
+        "earliest": 1797047482139,
+        "end": 1797047512139,
+        "exclusive": false,
+        "execution_id": "ea74040b-e97a-45a0-b4db-c686125aa0ae",
+        "id": "25b6b3d4-5ee6-419d-b114-3a437fc48c29",
+        "latest": 1797047572139,
+        "latest_end": 1797047602139,
+        "mode": "at",
+        "native_result": "FINISHED",
+        "owner": "alice",
+        "priority": 20,
+        "procedure": "qualification_06",
+        "requested": 1797047482139,
+        "resource": "Receiver-B",
+        "revision": 8,
+        "satellite": "SAT-B",
+        "sequence": 8,
+        "service": "Antenna-2",
+        "source_revision": "8a6280dfaf45444d8e1aef220d8f8f4a1b48815e",
+        "source_sha256": "8e3e5d76711658c5f970e70517c64686f789b7876db4852ad19b0da843e547c1",
+        "start": 1797047482139,
+        "state": "FINISHED",
+        "time": 1797047482139,
+        "tolerance": 90000,
+        "type": "INFO"
+      },
+      "changes": [
+        {
+          "at": 1797047509074,
+          "note": "native root result",
+          "revision": 8,
+          "state": "FINISHED",
+          "times": {
+            "actual_end": 1797047506173,
+            "actual_start": 1797047490505,
+            "end": 1797047512139,
+            "execution_id": "ea74040b-e97a-45a0-b4db-c686125aa0ae",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047506174,
+          "note": "native root result",
+          "revision": 7,
+          "state": "Awaiting settlement",
+          "times": {
+            "actual_end": 1797047506173,
+            "actual_start": 1797047490505,
+            "end": 1797047512139,
+            "execution_id": "ea74040b-e97a-45a0-b4db-c686125aa0ae",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047490505,
+          "note": "native Executor consumed initial RUN",
+          "revision": 6,
+          "state": "Running",
+          "times": {
+            "actual_end": null,
+            "actual_start": 1797047490505,
+            "end": 1797047512139,
+            "execution_id": "ea74040b-e97a-45a0-b4db-c686125aa0ae",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047489740,
+          "note": "initial RUN admitted",
+          "revision": 5,
+          "state": "Starting",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "ea74040b-e97a-45a0-b4db-c686125aa0ae",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047483033,
+          "note": "native start admitted",
+          "revision": 4,
+          "state": "Starting",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "ea74040b-e97a-45a0-b4db-c686125aa0ae",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482404,
+          "note": "worker reserved",
+          "revision": 3,
+          "state": "Preparing",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "ea74040b-e97a-45a0-b4db-c686125aa0ae",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482391,
+          "note": "single-use start claimed",
+          "revision": 2,
+          "state": "Preparing",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": null,
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047470906,
+          "note": "schedule.create",
+          "revision": 1,
+          "state": "Booked",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": null,
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        }
+      ]
+    },
+    {
+      "booking": {
+        "actual_end": 1797047507313,
+        "actual_start": 1797047491714,
+        "admitted_at": 1797047483266,
+        "claimed_at": 1797047482467,
+        "context": "SAT-B",
+        "duration": 30000,
+        "earliest": 1797047482139,
+        "end": 1797047512139,
+        "exclusive": false,
+        "execution_id": "0c12ed4d-2887-4e81-86d2-34b186e2156a",
+        "id": "f01356b4-97df-41ca-bce2-42a8505a2fd1",
+        "latest": 1797047572139,
+        "latest_end": 1797047602139,
+        "mode": "at",
+        "native_result": "FINISHED",
+        "owner": "alice",
+        "priority": 20,
+        "procedure": "qualification_07",
+        "requested": 1797047482139,
+        "resource": "Receiver-B",
+        "revision": 8,
+        "satellite": "SAT-B",
+        "sequence": 9,
+        "service": "Antenna-2",
+        "source_revision": "8a6280dfaf45444d8e1aef220d8f8f4a1b48815e",
+        "source_sha256": "bf2c6b9a49f21f7423aeefdd4963ad635ea8c7dd6b8ced1cad85b851a3b88b75",
+        "start": 1797047482139,
+        "state": "FINISHED",
+        "time": 1797047482139,
+        "tolerance": 90000,
+        "type": "INFO"
+      },
+      "changes": [
+        {
+          "at": 1797047510332,
+          "note": "native root result",
+          "revision": 8,
+          "state": "FINISHED",
+          "times": {
+            "actual_end": 1797047507313,
+            "actual_start": 1797047491714,
+            "end": 1797047512139,
+            "execution_id": "0c12ed4d-2887-4e81-86d2-34b186e2156a",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047507313,
+          "note": "native root result",
+          "revision": 7,
+          "state": "Awaiting settlement",
+          "times": {
+            "actual_end": 1797047507313,
+            "actual_start": 1797047491714,
+            "end": 1797047512139,
+            "execution_id": "0c12ed4d-2887-4e81-86d2-34b186e2156a",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047491717,
+          "note": "native Executor consumed initial RUN",
+          "revision": 6,
+          "state": "Running",
+          "times": {
+            "actual_end": null,
+            "actual_start": 1797047491714,
+            "end": 1797047512139,
+            "execution_id": "0c12ed4d-2887-4e81-86d2-34b186e2156a",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047491115,
+          "note": "initial RUN admitted",
+          "revision": 5,
+          "state": "Starting",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "0c12ed4d-2887-4e81-86d2-34b186e2156a",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047483266,
+          "note": "native start admitted",
+          "revision": 4,
+          "state": "Starting",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "0c12ed4d-2887-4e81-86d2-34b186e2156a",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482479,
+          "note": "worker reserved",
+          "revision": 3,
+          "state": "Preparing",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "0c12ed4d-2887-4e81-86d2-34b186e2156a",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482468,
+          "note": "single-use start claimed",
+          "revision": 2,
+          "state": "Preparing",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": null,
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047470948,
+          "note": "schedule.create",
+          "revision": 1,
+          "state": "Booked",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": null,
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        }
+      ]
+    },
+    {
+      "booking": {
+        "actual_end": 1797047509490,
+        "actual_start": 1797047494201,
+        "admitted_at": 1797047489576,
+        "claimed_at": 1797047482619,
+        "context": "SAT-B",
+        "duration": 30000,
+        "earliest": 1797047482139,
+        "end": 1797047512139,
+        "exclusive": false,
+        "execution_id": "d3885c57-bbc9-4717-a708-f402efd5cb78",
+        "id": "b262b0be-2020-4b92-bc66-72f59d03a5e6",
+        "latest": 1797047572139,
+        "latest_end": 1797047602139,
+        "mode": "at",
+        "native_result": "FINISHED",
+        "owner": "alice",
+        "priority": 20,
+        "procedure": "qualification_08",
+        "requested": 1797047482139,
+        "resource": "Receiver-B",
+        "revision": 8,
+        "satellite": "SAT-B",
+        "sequence": 10,
+        "service": "Antenna-2",
+        "source_revision": "8a6280dfaf45444d8e1aef220d8f8f4a1b48815e",
+        "source_sha256": "835e13e4a108c944c3285d040792c01e18904ac72cdbf5de0015ec3578b2c8f9",
+        "start": 1797047482139,
+        "state": "FINISHED",
+        "time": 1797047482139,
+        "tolerance": 90000,
+        "type": "INFO"
+      },
+      "changes": [
+        {
+          "at": 1797047513614,
+          "note": "native root result",
+          "revision": 8,
+          "state": "FINISHED",
+          "times": {
+            "actual_end": 1797047509490,
+            "actual_start": 1797047494201,
+            "end": 1797047512139,
+            "execution_id": "d3885c57-bbc9-4717-a708-f402efd5cb78",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047509490,
+          "note": "native root result",
+          "revision": 7,
+          "state": "Awaiting settlement",
+          "times": {
+            "actual_end": 1797047509490,
+            "actual_start": 1797047494201,
+            "end": 1797047512139,
+            "execution_id": "d3885c57-bbc9-4717-a708-f402efd5cb78",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047494202,
+          "note": "native Executor consumed initial RUN",
+          "revision": 6,
+          "state": "Running",
+          "times": {
+            "actual_end": null,
+            "actual_start": 1797047494201,
+            "end": 1797047512139,
+            "execution_id": "d3885c57-bbc9-4717-a708-f402efd5cb78",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047493681,
+          "note": "initial RUN admitted",
+          "revision": 5,
+          "state": "Starting",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "d3885c57-bbc9-4717-a708-f402efd5cb78",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047489577,
+          "note": "native start admitted",
+          "revision": 4,
+          "state": "Starting",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "d3885c57-bbc9-4717-a708-f402efd5cb78",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482643,
+          "note": "worker reserved",
+          "revision": 3,
+          "state": "Preparing",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "d3885c57-bbc9-4717-a708-f402efd5cb78",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482619,
+          "note": "single-use start claimed",
+          "revision": 2,
+          "state": "Preparing",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": null,
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047471231,
+          "note": "schedule.create",
+          "revision": 1,
+          "state": "Booked",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": null,
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        }
+      ]
+    },
+    {
+      "booking": {
+        "actual_end": 1797047507778,
+        "actual_start": 1797047492167,
+        "admitted_at": 1797047483338,
+        "claimed_at": 1797047482519,
+        "context": "SAT-B",
+        "duration": 30000,
+        "earliest": 1797047482139,
+        "end": 1797047512139,
+        "exclusive": false,
+        "execution_id": "d066dc08-3068-49ba-980a-615ac51e4656",
+        "id": "32425887-b392-4bd3-ae44-883039c8cf5f",
+        "latest": 1797047572139,
+        "latest_end": 1797047602139,
+        "mode": "at",
+        "native_result": "FINISHED",
+        "owner": "alice",
+        "priority": 20,
+        "procedure": "qualification_09",
+        "requested": 1797047482139,
+        "resource": "Receiver-B",
+        "revision": 8,
+        "satellite": "SAT-B",
+        "sequence": 11,
+        "service": "Antenna-2",
+        "source_revision": "8a6280dfaf45444d8e1aef220d8f8f4a1b48815e",
+        "source_sha256": "8f1a3b0682605878d3880493d5099e1a3e307c275270c0388726c5be02833db0",
+        "start": 1797047482139,
+        "state": "FINISHED",
+        "time": 1797047482139,
+        "tolerance": 90000,
+        "type": "INFO"
+      },
+      "changes": [
+        {
+          "at": 1797047511360,
+          "note": "native root result",
+          "revision": 8,
+          "state": "FINISHED",
+          "times": {
+            "actual_end": 1797047507778,
+            "actual_start": 1797047492167,
+            "end": 1797047512139,
+            "execution_id": "d066dc08-3068-49ba-980a-615ac51e4656",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047507778,
+          "note": "native root result",
+          "revision": 7,
+          "state": "Awaiting settlement",
+          "times": {
+            "actual_end": 1797047507778,
+            "actual_start": 1797047492167,
+            "end": 1797047512139,
+            "execution_id": "d066dc08-3068-49ba-980a-615ac51e4656",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047492168,
+          "note": "native Executor consumed initial RUN",
+          "revision": 6,
+          "state": "Running",
+          "times": {
+            "actual_end": null,
+            "actual_start": 1797047492167,
+            "end": 1797047512139,
+            "execution_id": "d066dc08-3068-49ba-980a-615ac51e4656",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047491616,
+          "note": "initial RUN admitted",
+          "revision": 5,
+          "state": "Starting",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "d066dc08-3068-49ba-980a-615ac51e4656",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047483339,
+          "note": "native start admitted",
+          "revision": 4,
+          "state": "Starting",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "d066dc08-3068-49ba-980a-615ac51e4656",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482551,
+          "note": "worker reserved",
+          "revision": 3,
+          "state": "Preparing",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "d066dc08-3068-49ba-980a-615ac51e4656",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482522,
+          "note": "single-use start claimed",
+          "revision": 2,
+          "state": "Preparing",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": null,
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047471272,
+          "note": "schedule.create",
+          "revision": 1,
+          "state": "Booked",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": null,
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        }
+      ]
+    },
+    {
+      "booking": {
+        "actual_end": 1797047509904,
+        "actual_start": 1797047494611,
+        "admitted_at": 1797047489707,
+        "claimed_at": 1797047482719,
+        "context": "SAT-B",
+        "duration": 30000,
+        "earliest": 1797047482139,
+        "end": 1797047512139,
+        "exclusive": false,
+        "execution_id": "5069cb0f-d7bc-4cf7-a445-0fa84967cae0",
+        "id": "d059b2dd-7a84-415d-8882-0786a4910eab",
+        "latest": 1797047572139,
+        "latest_end": 1797047602139,
+        "mode": "at",
+        "native_result": "FINISHED",
+        "owner": "alice",
+        "priority": 20,
+        "procedure": "qualification_10",
+        "requested": 1797047482139,
+        "resource": "Receiver-B",
+        "revision": 8,
+        "satellite": "SAT-B",
+        "sequence": 12,
+        "service": "Antenna-2",
+        "source_revision": "8a6280dfaf45444d8e1aef220d8f8f4a1b48815e",
+        "source_sha256": "08d6c75b39320c6984cfe8abf2555c19279f7f269013f888dd5058f1e2653ed9",
+        "start": 1797047482139,
+        "state": "FINISHED",
+        "time": 1797047482139,
+        "tolerance": 90000,
+        "type": "INFO"
+      },
+      "changes": [
+        {
+          "at": 1797047514049,
+          "note": "native root result",
+          "revision": 8,
+          "state": "FINISHED",
+          "times": {
+            "actual_end": 1797047509904,
+            "actual_start": 1797047494611,
+            "end": 1797047512139,
+            "execution_id": "5069cb0f-d7bc-4cf7-a445-0fa84967cae0",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047509904,
+          "note": "native root result",
+          "revision": 7,
+          "state": "Awaiting settlement",
+          "times": {
+            "actual_end": 1797047509904,
+            "actual_start": 1797047494611,
+            "end": 1797047512139,
+            "execution_id": "5069cb0f-d7bc-4cf7-a445-0fa84967cae0",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047494612,
+          "note": "native Executor consumed initial RUN",
+          "revision": 6,
+          "state": "Running",
+          "times": {
+            "actual_end": null,
+            "actual_start": 1797047494611,
+            "end": 1797047512139,
+            "execution_id": "5069cb0f-d7bc-4cf7-a445-0fa84967cae0",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047494073,
+          "note": "initial RUN admitted",
+          "revision": 5,
+          "state": "Starting",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "5069cb0f-d7bc-4cf7-a445-0fa84967cae0",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047489708,
+          "note": "native start admitted",
+          "revision": 4,
+          "state": "Starting",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "5069cb0f-d7bc-4cf7-a445-0fa84967cae0",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482734,
+          "note": "worker reserved",
+          "revision": 3,
+          "state": "Preparing",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": "5069cb0f-d7bc-4cf7-a445-0fa84967cae0",
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047482720,
+          "note": "single-use start claimed",
+          "revision": 2,
+          "state": "Preparing",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": null,
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        },
+        {
+          "at": 1797047471309,
+          "note": "schedule.create",
+          "revision": 1,
+          "state": "Booked",
+          "times": {
+            "actual_end": null,
+            "actual_start": null,
+            "end": 1797047512139,
+            "execution_id": null,
+            "requested": 1797047482139,
+            "start": 1797047482139
+          }
+        }
+      ]
+    }
+  ],
+  "verdict": "PASS"
+}

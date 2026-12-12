@@ -1,0 +1,169 @@
+{
+  "check": "faults",
+  "project": "spell-portal-fault-lab",
+  "image": "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+  "browser": "158.0.4370.61",
+  "chrome": "158.0.8127.108",
+  "revoked": {
+    "booking": {
+      "actual_start": null,
+      "context": "SAT-A",
+      "duration": 30000,
+      "earliest": 1797048337771,
+      "end": 1797048367771,
+      "exclusive": false,
+      "execution_id": null,
+      "id": "78f54c9d-67ca-45a8-894b-c28b3bd84c2a",
+      "latest": 1797048349771,
+      "latest_end": 1797048379771,
+      "mode": "delay",
+      "owner": "bob",
+      "priority": 20,
+      "procedure": "status_check",
+      "requested": 1797048337771,
+      "resource": "Receiver-B",
+      "revision": 2,
+      "satellite": "SAT-A",
+      "sequence": 1,
+      "service": "Antenna-2",
+      "source_revision": "ad9539b82a59b2e14d75437763556bea2bdbf633",
+      "source_sha256": "b92b39249ed18c5ed0d05a7bcd98cebf64109ed2ad046dfcb5455d389aae92f5",
+      "start": 1797048337771,
+      "state": "Revoked",
+      "time": 4500,
+      "tolerance": 12000,
+      "type": "INFO"
+    },
+    "changes": [
+      {
+        "at": 1797048337776,
+        "note": "Revoked",
+        "revision": 2,
+        "state": "Revoked",
+        "times": {
+          "actual_end": null,
+          "actual_start": null,
+          "end": 1797048367771,
+          "execution_id": null,
+          "requested": 1797048337771,
+          "start": 1797048337771
+        }
+      },
+      {
+        "at": 1797048333273,
+        "note": "schedule.create",
+        "revision": 1,
+        "state": "Booked",
+        "times": {
+          "actual_end": null,
+          "actual_start": null,
+          "end": 1797048367771,
+          "execution_id": null,
+          "requested": 1797048337771,
+          "start": 1797048337771
+        }
+      }
+    ]
+  },
+  "uncertain": {
+    "booking": {
+      "actual_start": null,
+      "claimed_at": 1797048338578,
+      "context": "SAT-A",
+      "duration": 30000,
+      "earliest": 1797048338482,
+      "end": 1797048368482,
+      "exclusive": false,
+      "execution_id": "ded3c179-7430-41d0-8bbd-2a003d69e941",
+      "id": "ab90a5f7-b372-416c-b768-69f374080b44",
+      "latest": 1797048338482,
+      "latest_end": 1797048368482,
+      "mode": "now",
+      "owner": "alice",
+      "priority": 20,
+      "procedure": "commissioning",
+      "requested": 1797048338482,
+      "resource": "Receiver-B",
+      "revision": 4,
+      "satellite": "SAT-A",
+      "sequence": 2,
+      "service": "Antenna-2",
+      "source_revision": "ad9539b82a59b2e14d75437763556bea2bdbf633",
+      "source_sha256": "8f7f98460fec8d13756042dd0c30ae8dfd3e8c2946dbfddd22a3febc3289000b",
+      "start": 1797048338482,
+      "state": "Uncertain",
+      "time": 0,
+      "tolerance": 0,
+      "type": "INFO"
+    },
+    "changes": [
+      {
+        "at": 1797048338901,
+        "note": "launch_acknowledgment_lost",
+        "revision": 4,
+        "state": "Uncertain",
+        "times": {
+          "actual_end": null,
+          "actual_start": null,
+          "end": 1797048368482,
+          "execution_id": "ded3c179-7430-41d0-8bbd-2a003d69e941",
+          "requested": 1797048338482,
+          "start": 1797048338482
+        }
+      },
+      {
+        "at": 1797048338587,
+        "note": "worker reserved",
+        "revision": 3,
+        "state": "Preparing",
+        "times": {
+          "actual_end": null,
+          "actual_start": null,
+          "end": 1797048368482,
+          "execution_id": "ded3c179-7430-41d0-8bbd-2a003d69e941",
+          "requested": 1797048338482,
+          "start": 1797048338482
+        }
+      },
+      {
+        "at": 1797048338578,
+        "note": "single-use start claimed",
+        "revision": 2,
+        "state": "Preparing",
+        "times": {
+          "actual_end": null,
+          "actual_start": null,
+          "end": 1797048368482,
+          "execution_id": null,
+          "requested": 1797048338482,
+          "start": 1797048338482
+        }
+      },
+      {
+        "at": 1797048338482,
+        "note": "schedule.create",
+        "revision": 1,
+        "state": "Booked",
+        "times": {
+          "actual_end": null,
+          "actual_start": null,
+          "end": 1797048368482,
+          "execution_id": null,
+          "requested": 1797048338482,
+          "start": 1797048338482
+        }
+      }
+    ]
+  },
+  "native_grant": {
+    "execution_id": "ded3c179-7430-41d0-8bbd-2a003d69e941",
+    "request_id": "34367979-9bca-44e2-807b-e3560efd1064",
+    "state": "ADMITTED"
+  },
+  "executions_after_restart": [
+    [
+      "ded3c179-7430-41d0-8bbd-2a003d69e941"
+    ]
+  ],
+  "verdict": "PASS"
+}

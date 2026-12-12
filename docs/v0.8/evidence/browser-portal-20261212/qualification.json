@@ -1,0 +1,648 @@
+{
+  "schema": "openbexi.browser-portal-qualification/1",
+  "recorded_utc": "2026-12-12T04:22:28.822194+00:00",
+  "subjects": {
+    "spell_version": "0.8.0",
+    "spell_commit": "07fa0bdcfcfa0091f8330b24ae506ce3263541c8",
+    "ide_version": "1.2.2",
+    "ide_commit": "8180b2a2cfc294f29b8327950a2e4d68b52356f0",
+    "service_image": "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+    "worker_image": "sha256:489ff81aaa52ecbf09b4281499ed00f22fdd8b19e51e133a0202f2bbb6a40413",
+    "builder_image": "sha256:509e910592dedece1d466431dff3decbcca4aca3b827ca99ada8d8ffa55bc9a8",
+    "gateway_base": "sha256:f500c700cb5714a2040064a1a9bc93e3e86ae086cdc28dc65d363161af3ba94e",
+    "wheels": {
+      "openbexi_ide-1.2.2-py3-none-any.whl": "765860bce151ea0f702b65c9c7f16f183d79524d8d3f85cc01afb73a97c30972",
+      "openbexi_spell_server-0.8.0-py3-none-any.whl": "9483c4f95ec509280cd6b5432b9984421ab4cf9ba38fd41311d472f763c56a7f"
+    }
+  },
+  "browser_operator_workflow": {
+    "verdict": "PASS",
+    "scope": "Single Docker host, SAT-A/SAT-B, approved simulator procedures, active human controller binding, actual workstation Microsoft Edge and Google Chrome. The restart and fault cases used disposable qualification projects.",
+    "max_controller_users": 1,
+    "max_monitor_users": 2,
+    "checks": {
+      "Immediate start, two monitors, race, reconnect and handoff": {
+        "status": "PASS",
+        "subject": "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+        "receipt": "immediate.json",
+        "command": "python scripts/qualify_spell_portal.py --project spell-portal-delivery --origin https://127.0.0.1:19843 --credentials .qualification/delivery-certs --output .qualification/delivery-immediate --check immediate --seat-race --handoff"
+      },
+      "Control rejection, expiry and stale owner proof": {
+        "status": "PASS",
+        "subject": "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+        "receipt": "claims.json",
+        "command": "python scripts/qualify_spell_portal.py --project spell-portal-delivery --origin https://127.0.0.1:19843 --credentials .qualification/delivery-certs --output .qualification/delivery-claims --check immediate --handoff --claim-decisions"
+      },
+      "Future start after scheduling tab closure and Context restart": {
+        "status": "PASS",
+        "subject": "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+        "receipt": "future-bound.json",
+        "command": "python scripts/qualify_spell_portal.py --project spell-portal-delivery --origin https://127.0.0.1:19843 --credentials .qualification/delivery-certs --output .qualification/delivery-future-bound --check future --restart-scheduler"
+      },
+      "Priority scheduling, fixed conflicts and all 22 import scenarios": {
+        "status": "PASS",
+        "subject": "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+        "receipt": "planning.json",
+        "command": "python scripts/qualify_spell_portal.py --project spell-portal-delivery --origin https://127.0.0.1:19843 --credentials .qualification/delivery-certs --output .qualification/delivery-planning --check planning"
+      },
+      "Ten distinct overlapping absolute UTC starts and terminal settlements": {
+        "status": "PASS",
+        "subject": "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+        "receipt": "capacity.json",
+        "command": "python scripts/qualify_spell_portal_load.py --project spell-portal-delivery --origin https://127.0.0.1:19843 --credentials .qualification/delivery-certs --output .qualification/delivery-capacity --check capacity"
+      },
+      "100 competing immediate starts": {
+        "status": "PASS",
+        "subject": "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+        "receipt": "race.json",
+        "command": "python scripts/qualify_spell_portal_load.py --project spell-portal-delivery --origin https://127.0.0.1:19843 --credentials .qualification/delivery-certs --output .qualification/delivery-race --check race"
+      },
+      "Due booking versus immediate start, active overrun and independent resource": {
+        "status": "PASS",
+        "subject": "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+        "receipt": "contention.json",
+        "command": "python scripts/qualify_spell_portal_load.py --project spell-portal-delivery --origin https://127.0.0.1:19843 --credentials .qualification/delivery-certs --output .qualification/delivery-contention --check contention"
+      },
+      "Edit, missing controller, missed window and simulator reconnect": {
+        "status": "PASS",
+        "subject": "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+        "receipt": "recovery.json",
+        "command": "python scripts/qualify_spell_portal_load.py --project spell-portal-delivery --origin https://127.0.0.1:19843 --credentials .qualification/delivery-certs --output .qualification/delivery-recovery --check recovery"
+      },
+      "Permission revocation and loss of an admitted native launch acknowledgment": {
+        "status": "PASS",
+        "subject": "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+        "receipt": "faults.json",
+        "command": "python scripts/qualify_spell_portal_load.py --project spell-portal-fault-lab --origin https://127.0.0.1:19943 --credentials .qualification/fault-certs --output .qualification/delivery-faults --check faults"
+      },
+      "Installed operator deployment": {
+        "status": "PASS",
+        "subject": "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+        "receipt": "operator.json",
+        "command": "python scripts/qualify_spell_portal.py --project openbexi-spell-operations --origin https://127.0.0.1:19443 --credentials .qualification/operator-certs --output .qualification/delivery-operator --check portal"
+      }
+    }
+  },
+  "full_release_verdict": "HOLD",
+  "published": false,
+  "production_deployment": false,
+  "gates": {
+    "services": {
+      "status": "NOT RUN",
+      "qualified": false,
+      "reason": "Two satellite Contexts and admission passed. The full Listener partition, stale registry and concurrent alias/version matrix remains open.",
+      "subject": "subjects",
+      "commands": [
+        "./run_foundation.ps1 -Suite full",
+        "qualify_spell_portal.py --check immediate --seat-race --handoff"
+      ],
+      "receipts": [
+        "immediate.json",
+        "regressions.json"
+      ]
+    },
+    "native_family": {
+      "status": "FAIL",
+      "qualified": false,
+      "reason": "The original native acceptance prerequisites failed on the candidate. Both original one-hour scenarios require passing five-minute runs with complete process and resource evidence.",
+      "subject": "subjects",
+      "commands": [
+        "python scripts/qualify_v08_memory_comparison.py --profile asan-noswap --scenario handoff --soak-seconds 300",
+        "python scripts/qualify_v08_memory_comparison.py --profile asan-noswap --scenario ide --soak-seconds 300"
+      ],
+      "receipts": [
+        "native-endurance.json",
+        "native-satellite-a.json",
+        "native-satellite-b.json"
+      ]
+    },
+    "compatibility": {
+      "status": "FAIL",
+      "qualified": false,
+      "reason": "All four preserved negative adapter cases failed again with the delivered worker and client. Complete all four original dimensions for every one of the 763 requirements.",
+      "subject": "subjects",
+      "commands": [
+        "python scripts/qualify_v08_compatibility.py",
+        "python scripts/v08_compatibility_final_rollup.py --output .qualification/portal-endurance/inherited-rollup.json",
+        "python replay_inherited.py F:/openbexi-builds/qualification-20261122/native-compatibility .qualification/original-adapter-delivery/trial .qualification/original-adapter-delivery/venv/Scripts/python.exe"
+      ],
+      "receipts": [
+        "portable-compatibility.json",
+        "native-compatibility.json",
+        "../qualification-20261122/compatibility-final-outcomes.json"
+      ]
+    },
+    "driver_faults": {
+      "status": "FAIL",
+      "qualified": false,
+      "reason": "The two-second command bursts failed again. Verify the original deadlines, on-time acknowledgments and uncertain-effect recovery on the delivered driver under the required concurrent load.",
+      "subject": "subjects",
+      "commands": [
+        "./run_foundation.ps1 -Suite full",
+        "./run_foundation.ps1 -Suite deadlines"
+      ],
+      "receipts": [
+        "regressions.json",
+        "recovery.json",
+        "native-compatibility.json"
+      ]
+    },
+    "ide_browser": {
+      "status": "BLOCKED",
+      "qualified": false,
+      "reason": "The browser simulator workflow passed. Project-level IntelliJ IDEA and PyCharm Run/Debug, and the remaining desktop developer acceptance on the delivery pair, have no current receipts.",
+      "subject": "subjects",
+      "commands": [
+        "python -m pytest -q tests",
+        "qualify_spell_portal.py --check immediate --handoff --claim-decisions"
+      ],
+      "receipts": [
+        "claims.json",
+        "ide-windows.xml",
+        "resolver-client.xml"
+      ]
+    },
+    "compose": {
+      "status": "NOT RUN",
+      "qualified": false,
+      "reason": "The live Compose operator and capacity profiles passed. Complete the deployment-wide Listener/worker loss and egress-denial matrix, durable storage restore and native TC-effect settlement.",
+      "subject": "subjects",
+      "commands": [
+        "scripts/start_spell_portal.ps1 -SlotsPerSatellite 10 -QualificationProcedures",
+        "qualify_spell_portal_load.py --check capacity",
+        "qualify_spell_portal_load.py --check faults"
+      ],
+      "receipts": [
+        "environment.json",
+        "capacity.json",
+        "contention.json",
+        "faults.json"
+      ]
+    },
+    "kubernetes": {
+      "status": "BLOCKED",
+      "qualified": false,
+      "reason": "The available KinD nodes share one Docker host. A representative enforced-NetworkPolicy cluster, multi-host faults, admission, drain and upgrade evidence are outstanding.",
+      "subject": "subjects",
+      "commands": [
+        "kubectl config get-contexts -o name",
+        "docker exec obxqual2211-control-plane kubectl --kubeconfig=/etc/kubernetes/admin.conf get nodes -o wide"
+      ],
+      "receipts": [
+        "environment.json",
+        "../qualification-20261122/qualification.json"
+      ]
+    },
+    "recovery": {
+      "status": "BLOCKED",
+      "qualified": false,
+      "reason": "Scheduler restart, controller fencing and public DSS outage passed locally. Verify independent multi-host state restoration, authority fencing and native effect settlement.",
+      "subject": "subjects",
+      "commands": [
+        "qualify_spell_portal.py --check future --restart-scheduler",
+        "qualify_spell_portal_load.py --check recovery",
+        "qualify_spell_portal_load.py --check faults",
+        "./run_foundation.ps1 -Suite recovery"
+      ],
+      "receipts": [
+        "future-bound.json",
+        "recovery.json",
+        "faults.json"
+      ]
+    },
+    "security": {
+      "status": "BLOCKED",
+      "qualified": false,
+      "reason": "Independent implemented-system review and release-owner disposition of outstanding advisories are pending for these images.",
+      "subject": "subjects",
+      "commands": [],
+      "receipts": [
+        "environment.json",
+        "../qualification-20261122/advisory-dispositions.json"
+      ]
+    },
+    "ci": {
+      "status": "FAIL",
+      "qualified": false,
+      "reason": "The full Linux regression exceeded the original 600-second budget and returned failures. Hosted mandatory jobs on the local candidate pair remain outstanding.",
+      "subject": "subjects",
+      "commands": [
+        "./run_foundation.ps1 -Suite full"
+      ],
+      "receipts": [
+        "regressions.json"
+      ]
+    },
+    "packaging": {
+      "status": "BLOCKED",
+      "qualified": false,
+      "reason": "Installed wheel hashes and offline assets passed locally. Fresh stable distribution and release publication require every mandatory gate and the independent review.",
+      "subject": "subjects",
+      "commands": [
+        "Get-Content -Raw verify_installed_resolver.py | docker run --rm -i --network none --read-only --entrypoint python sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2 -I -",
+        "docker exec openbexi-spell-operations-gateway-1 sh -c 'sha256sum /opt/portal/wheels/*.whl'"
+      ],
+      "receipts": [
+        "offline-wheel.json",
+        "published-baseline.json",
+        "../qualification-20261122/package-licenses.json"
+      ]
+    }
+  },
+  "underlying_requirements": {
+    "C": {
+      "status": "NOT RUN",
+      "gate_groups": [
+        "services"
+      ],
+      "reason": "Scoped service reachability and durable restart passed. Listener partitions and stale registry remain open.",
+      "historical_status": "NOT RUN",
+      "commands_and_receipts": [
+        "gates.services"
+      ]
+    },
+    "D": {
+      "status": "NOT RUN",
+      "gate_groups": [
+        "services"
+      ],
+      "reason": "Visible satellite scope and two independent simulator epochs passed. The complete blackboard and credential rotation matrix is outstanding.",
+      "historical_status": "NOT RUN",
+      "commands_and_receipts": [
+        "gates.services"
+      ]
+    },
+    "G2/E": {
+      "status": "NOT RUN",
+      "gate_groups": [
+        "services",
+        "native_family"
+      ],
+      "reason": "Ten simultaneous procedures and one winner of 100 starts passed. Full alias/version and interrupted-hold permutations remain outstanding.",
+      "historical_status": "NOT RUN",
+      "commands_and_receipts": [
+        "gates.services",
+        "gates.native_family"
+      ]
+    },
+    "G3/F": {
+      "status": "NOT RUN",
+      "gate_groups": [
+        "services",
+        "native_family",
+        "ide_browser",
+        "recovery"
+      ],
+      "reason": "Two monitor seats, human control transfer and stale proof passed. The interleaved driver-write and multi-host fencing scope is open.",
+      "historical_status": "NOT RUN",
+      "commands_and_receipts": [
+        "gates.services",
+        "gates.native_family",
+        "gates.ide_browser",
+        "gates.recovery"
+      ]
+    },
+    "F1": {
+      "status": "NOT RUN",
+      "gate_groups": [
+        "services",
+        "native_family",
+        "kubernetes",
+        "security"
+      ],
+      "reason": "Original-process handoff passed on Compose. Multi-host worker identity and service partitions remain open.",
+      "historical_status": "NOT RUN",
+      "commands_and_receipts": [
+        "gates.services",
+        "gates.native_family",
+        "gates.kubernetes",
+        "gates.security"
+      ]
+    },
+    "F4": {
+      "status": "NOT RUN",
+      "gate_groups": [
+        "services",
+        "native_family",
+        "compose",
+        "recovery",
+        "packaging"
+      ],
+      "reason": "Local deployments retain ASRUN and prevent ambiguous relaunch. Node storage recovery and rollout remain open.",
+      "historical_status": "NOT RUN",
+      "commands_and_receipts": [
+        "gates.services",
+        "gates.native_family",
+        "gates.compose",
+        "gates.recovery",
+        "gates.packaging"
+      ]
+    },
+    "F7": {
+      "status": "NOT RUN",
+      "gate_groups": [
+        "services",
+        "ide_browser",
+        "recovery",
+        "security"
+      ],
+      "reason": "Read-only projection, client restart and replay passed. Full information-disclosure review is outstanding.",
+      "historical_status": "NOT RUN",
+      "commands_and_receipts": [
+        "gates.services",
+        "gates.ide_browser",
+        "gates.recovery",
+        "gates.security"
+      ]
+    },
+    "F10": {
+      "status": "NOT RUN",
+      "gate_groups": [
+        "services",
+        "driver_faults",
+        "ide_browser",
+        "security"
+      ],
+      "reason": "DSS outage and stale controls passed. Native command fault and independent review remain open.",
+      "historical_status": "NOT RUN",
+      "commands_and_receipts": [
+        "gates.services",
+        "gates.driver_faults",
+        "gates.ide_browser",
+        "gates.security"
+      ]
+    },
+    "F2": {
+      "status": "NOT RUN",
+      "gate_groups": [
+        "native_family",
+        "driver_faults",
+        "ide_browser",
+        "recovery"
+      ],
+      "reason": "Public acknowledgment loss kept one execution. Complete the distributed boundary cases.",
+      "historical_status": "NOT RUN",
+      "commands_and_receipts": [
+        "gates.native_family",
+        "gates.driver_faults",
+        "gates.ide_browser",
+        "gates.recovery"
+      ]
+    },
+    "F3": {
+      "status": "NOT RUN",
+      "gate_groups": [
+        "native_family",
+        "driver_faults",
+        "recovery"
+      ],
+      "reason": "A DSS disconnect produced uncertainty without a second effect. The native execution-family and multi-node matrix is incomplete.",
+      "historical_status": "NOT RUN",
+      "commands_and_receipts": [
+        "gates.native_family",
+        "gates.driver_faults",
+        "gates.recovery"
+      ]
+    },
+    "F8": {
+      "status": "NOT RUN",
+      "gate_groups": [
+        "native_family",
+        "compatibility",
+        "ide_browser"
+      ],
+      "reason": "One native prompt and terminal result agreed in both browsers. Dedicated inherited adapter checks failed.",
+      "historical_status": "NOT RUN",
+      "commands_and_receipts": [
+        "gates.native_family",
+        "gates.compatibility",
+        "gates.ide_browser"
+      ]
+    },
+    "G0/A": {
+      "status": "NOT RUN",
+      "gate_groups": [
+        "compatibility",
+        "ci"
+      ],
+      "reason": "Local provenance, subject and baseline inventory are recorded. Hosted artifact closure on the new pair remains open.",
+      "historical_status": "PASS",
+      "commands_and_receipts": [
+        "gates.compatibility",
+        "gates.ci"
+      ]
+    },
+    "G4/G": {
+      "status": "FAIL",
+      "gate_groups": [
+        "compatibility"
+      ],
+      "reason": "The four original negative programs reproduced on the delivered worker. The 763-row historical matrix and 159 November direct IDs retain their original subjects.",
+      "historical_status": "FAIL",
+      "commands_and_receipts": [
+        "gates.compatibility"
+      ]
+    },
+    "G5/H": {
+      "status": "FAIL",
+      "gate_groups": [
+        "driver_faults",
+        "recovery"
+      ],
+      "reason": "Original two-second concurrent GENERIC requests failed on the candidate.",
+      "historical_status": "FAIL",
+      "commands_and_receipts": [
+        "gates.driver_faults",
+        "gates.recovery"
+      ]
+    },
+    "I": {
+      "status": "BLOCKED",
+      "gate_groups": [
+        "ide_browser"
+      ],
+      "reason": "The workstation browser operator profile passed. The full desktop and JetBrains developer workflows need matching receipts.",
+      "historical_status": "BLOCKED",
+      "commands_and_receipts": [
+        "gates.ide_browser"
+      ]
+    },
+    "F9": {
+      "status": "NOT RUN",
+      "gate_groups": [
+        "ide_browser",
+        "compose",
+        "kubernetes",
+        "security"
+      ],
+      "reason": "Real branded browsers and a private local topology passed. Multi-node isolation testing and independent review remain open.",
+      "historical_status": "NOT RUN",
+      "commands_and_receipts": [
+        "gates.ide_browser",
+        "gates.compose",
+        "gates.kubernetes",
+        "gates.security"
+      ]
+    },
+    "G6": {
+      "status": "NOT RUN",
+      "gate_groups": [
+        "compose",
+        "recovery"
+      ],
+      "reason": "Local native launches, deadlines, recovery and outages have receipts. Complete the remaining complete-Compose fault permutations.",
+      "historical_status": "NOT RUN",
+      "commands_and_receipts": [
+        "gates.compose",
+        "gates.recovery"
+      ]
+    },
+    "F6": {
+      "status": "BLOCKED",
+      "gate_groups": [
+        "compose",
+        "kubernetes",
+        "recovery",
+        "security"
+      ],
+      "reason": "Multi-host durable volume restore and independent authority fencing have no representative environment.",
+      "historical_status": "BLOCKED",
+      "commands_and_receipts": [
+        "gates.compose",
+        "gates.kubernetes",
+        "gates.recovery",
+        "gates.security"
+      ]
+    },
+    "G7": {
+      "status": "BLOCKED",
+      "gate_groups": [
+        "kubernetes",
+        "recovery"
+      ],
+      "reason": "The available historical Kubernetes cluster shares a physical host.",
+      "historical_status": "BLOCKED",
+      "commands_and_receipts": [
+        "gates.kubernetes",
+        "gates.recovery"
+      ]
+    },
+    "F5": {
+      "status": "BLOCKED",
+      "gate_groups": [
+        "kubernetes",
+        "security",
+        "packaging"
+      ],
+      "reason": "Node admission, provenance and stable deployment need qualification on the representative environment.",
+      "historical_status": "NOT RUN",
+      "commands_and_receipts": [
+        "gates.kubernetes",
+        "gates.security",
+        "gates.packaging"
+      ]
+    },
+    "G1/B": {
+      "status": "BLOCKED",
+      "gate_groups": [
+        "security"
+      ],
+      "reason": "The previous design review predates the new scheduler and portal. The new implemented-system review is outstanding.",
+      "historical_status": "PASS",
+      "commands_and_receipts": [
+        "gates.security"
+      ]
+    },
+    "G8/J": {
+      "status": "BLOCKED",
+      "gate_groups": [
+        "security"
+      ],
+      "reason": "Await an independent implemented-system reviewer and risk decisions.",
+      "historical_status": "BLOCKED",
+      "commands_and_receipts": [
+        "gates.security"
+      ]
+    },
+    "K": {
+      "status": "FAIL",
+      "gate_groups": [
+        "ci",
+        "packaging"
+      ],
+      "reason": "The local Linux run exceeded its budget and returned failures.",
+      "historical_status": "FAIL",
+      "commands_and_receipts": [
+        "gates.ci",
+        "gates.packaging"
+      ]
+    },
+    "G9/L": {
+      "status": "BLOCKED",
+      "gate_groups": [
+        "ci",
+        "packaging"
+      ],
+      "reason": "Publication, installation from a stable release and independent review depend on the open gates.",
+      "historical_status": "BLOCKED",
+      "commands_and_receipts": [
+        "gates.ci",
+        "gates.packaging"
+      ]
+    }
+  },
+  "references": {
+    "manuals_and_archive": {
+      "SPELL - Development Environment Manual - 2.4.4.pdf": "cedf617a4d551701394f75a8ec1769a402059a4c7b659ed87079ce5148074a81",
+      "SPELL - Driver Development Manual - 2.4.4.pdf": "057794f11846588724ccfffb69a1e7150042011e7a45e7fa6e7958500e56bae5",
+      "SPELL - GUI User Manual - 2.4.4.pdf": "1a6b13190b0bb25d6f19a0549f3917beaac72a40d851eac5165a95c9d3b779c6",
+      "SPELL - Language Reference - 2.4.4.pdf": "ed13fae748997a48d6930ac40a30fb31f8b54119be0005a0431a1920613801c3",
+      "SPELL - Server Manual - 2.4.4.pdf": "ee123aaf6434ec781e9f2679729207d138f775ba99175ae7310558b98ca4dcb9",
+      "SPELL2.6.10-src.zip": "2176e198f04c3f2ec99ee6f740871d9368997e3fd1e33d6734cb8e163cb6a0ed",
+      "SPELL_DEV_Manual.pdf": "94c1443646e22f3692ac25d2ef570ff437d83c38b71082e7077b4a322e5fb94f",
+      "SPELL_Language_Manual.pdf": "f2f3e72e62692eeabb287b704878240012062f894b52a10570b8f42199c233fb"
+    },
+    "prompt_sha256": "e052583c49576cca88f09784de95be5ecd73c283143b818f9c1cf97ff275385c",
+    "archived_ledger": "../qualification-20261122/qualification.json"
+  },
+  "evidence_sha256": {
+    "capacity.json": "27f3aa1375967acf5eb50e11655568c5af3d702ea1b2e6edbd42dbbec7c5b71d",
+    "claims.json": "b3f0aa1fc0322abd7cab7c825dd350d184c312839c63f913ec7e462af50a28f9",
+    "commissioning.ASRUN": "0dfbb781c98607c2cad5f324b328e8999a6e7e42d50d878be1d53ffcd38f7b95",
+    "contention.json": "c50def8004473bf2ff6185d249e29ba683e9cfcb32f84ddb332e1555c9e41909",
+    "dispatch-recovery.xml": "17e1e2e02e32277cf74482fd92efd0725a5371388733e12929c7d31cf80a78e5",
+    "environment.json": "f751a0067e5094ce9b6597a4d94e936ec6a82931e86743c53efc9ce0ace6d126",
+    "fault-compose.yaml": "668312a95f5939b7f1beca1d422970032fc27fe3a212c268caa0fcb0fcc378ea",
+    "fault_context.py": "2bc928399301ab4c91b4e9b3717ee5813b639b2e74ccca34d650c900d9b675ec",
+    "faults.json": "7bd360848fe0f9f8ee1c277c721fbd8a869188e43b0f168616ceb7c1eb07de30",
+    "future-bound.json": "928a7127f52db3322c9501ba40bf1133914a3bcaf4378c83bf3787a58ddc2e27",
+    "ide-windows.xml": "46d906a61b93d6d521d70bb92792cc91c0076f021a82277e2af05c5b306d4e4a",
+    "immediate.json": "e50f09d3b4fe041b29f8851297fe57b4412bb798d7234fffa26be70a3775658a",
+    "lab_networks.py": "be6f64b42b42eb636ed8b4e3e0fe0c9f82f1c810c5a0930f002b96c24de764ed",
+    "native-compatibility.json": "46e3c73d985828afe2b7f3c6ffeecbefc64feca0afab55b7ec03d2b4780b8c34",
+    "native-endurance.json": "1478d61d54a1dd327ff6d11427bbf253c3f2eb3d071e589988333f3504dcba3a",
+    "native-satellite-a.json": "42c4f1168ac6d8c3bbd64fe0ae8f19166354ee6247167d6a62e9adda24ade623",
+    "native-satellite-b.json": "f34ea6c86dd03551874d4074f4705d8cd6fae2673a180ef008bcfcf95f71942e",
+    "offline-wheel.json": "d673d91518b1805df9a320004c495cebc5d3ac6467696c982fff72abfd1d2caf",
+    "operator.json": "cf84bf7d3ba9ea7d9eeddaa685a184ff2061c222575b245758acae5fdfd836ca",
+    "planning.json": "41499038b26a5e58944115b2954d948478bfd508510f47ed940108f5a86af79b",
+    "portable-compatibility.json": "759e1b556b0c4235ad3cd56f4fe6d51bd552d54a99b89ed9bfb3432dbd69c3b3",
+    "published-baseline.json": "25f3b07aa9e342e8b0c14f86288e4a81c360cdcfbf9da4437938049140ecc66f",
+    "race.json": "84202f1244e3ccaa742fd75ea5e83b93b28dd56e0176310622d82088d1686d05",
+    "recovery.json": "b2178d635961e20d909fd1b23871ab8274dae68edf78f86791027dde29d5c088",
+    "regressions.json": "d0852cc549145eb97bc9f811f0caba257b27d96f24b46d3693686186c886ab0f",
+    "replay_inherited.py": "8cfc64267405bd5278317ad31ddd4c6edff39921b01a41cba64783440c5256bf",
+    "resolver-client.xml": "f12a6723b31a9f34505bf8b391ec9fbc34f6925214c78ce413ec716e8feb31f7",
+    "resolver-final.xml": "c4206f6b5f580c9813738341249952c204f326a255b08eff99c73d70a1754822",
+    "run_foundation.ps1": "6a7827d31e31c586b7b9cc53bd4ea2d3b338996051b288de8b5caa7fcf55f73c",
+    "screenshots/controller-prompt.png": "fca6eb08ddd4625eae02ec2748c845a7e5231b5dd326ca7d6781b33e87c108ca",
+    "screenshots/dss.png": "e0ad412c1f46a29a81fc74e75943fd63cbe2b01f39c895cfa4ef46a43063e364",
+    "screenshots/monitor.png": "1e34a8e626fc034ffe3d720da0ad32293a55cd8538de8e2311e0ae91438ae91e",
+    "screenshots/portal.png": "a1154385b82dc57e413499a79af620bcbea995febc67bdedcf08642fb8462b4a",
+    "screenshots/terminal-asrun.png": "d902613434c49c266e4ec2d4a7f0009327c6025ddce642a90a891ca8302f966f",
+    "screenshots/timeline.png": "87f0c97ec18d64d29c8340b6d29335a1592ba9d6eed9d260b8a9931fc2aa433c",
+    "screenshots/uncertain.png": "74c4870a8fb18a797261e291ef7412007ebf4d7bb75e1b42e9b6d2915860a03f",
+    "verify_installed_resolver.py": "d56c22688cb67acafc76fb560b2dd497f90fb3dd9cbd421b26466f97d139a296",
+    "workstation-availability.json": "6eceb4581c243e3fe6c6be113f2296361a3c8069ad833a04da45a02f00adaf97"
+  }
+}

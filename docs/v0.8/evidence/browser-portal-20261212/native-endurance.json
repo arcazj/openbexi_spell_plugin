@@ -1,0 +1,114 @@
+{
+  "limits": {
+    "growth_mib": 64,
+    "peak_mib": 1792,
+    "cgroup_mib": 2048,
+    "maximum_swap_bytes": 0
+  },
+  "scenarios": [
+    {
+      "scenario": "handoff",
+      "profile": "asan-noswap",
+      "source_sha": "07fa0bdcfcfa0091f8330b24ae506ce3263541c8",
+      "source_tree": "475209059fd220fa4d1ffcd175e5702be73de7ca",
+      "soak_seconds": 300,
+      "started_at": "2026-12-12T03:59:02.496941+00:00",
+      "elapsed_seconds": 157.03825169999982,
+      "executed": true,
+      "prepared": true,
+      "native_passed": false,
+      "exit_code": 1,
+      "native_error": "RuntimeError: Native worker failed before native-child-running",
+      "passed": false,
+      "failures": [
+        "ValueError: memory_comparison_incomplete"
+      ],
+      "candidate_worker_image": "sha256:fe7a6f6f0bd5fea24963fe00cbf3303bc7994729e124d4ff52acb1987894c6ae",
+      "overlay_sha256": "fef4f928deed30ddcbf9ccdb06f4c40318d4b9c9e56a0e2941faa85020678114",
+      "attempt": "subnets",
+      "raw_comparison_sha256": "11c932289ea7da434026f37d0c60ff5d845ac55aef05d783dd047d8f9ad1071d",
+      "raw_native_sha256": "b281de5d47c4ff2890a6cec13c3cf85dc59a138e479c06d27d6ba9f89dd20519",
+      "resources": {},
+      "native_resource_measurements": {},
+      "native_driver_failures": [
+        [
+          "TimeoutError",
+          "driver_operation_failed",
+          1
+        ],
+        [
+          "UncertainEffect",
+          "driver_operation_failed",
+          9
+        ]
+      ],
+      "raw_evidence_path": "C:\\projects\\openbexi_spell_plugin\\.qualification\\portal-endurance\\handoff-subnets.json",
+      "native_error_frames": [
+        {
+          "phase": "qualification",
+          "error": "RuntimeError: Native worker failed before native-child-running",
+          "frames": [
+            {
+              "module": "qualify_v08_native_launch.py",
+              "function": "main",
+              "line": 1730
+            },
+            {
+              "module": "qualify_v08_native_launch.py",
+              "function": "await_event",
+              "line": 313
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "ide",
+      "profile": "asan-noswap",
+      "source_sha": "07fa0bdcfcfa0091f8330b24ae506ce3263541c8",
+      "source_tree": "475209059fd220fa4d1ffcd175e5702be73de7ca",
+      "soak_seconds": 300,
+      "started_at": "2026-12-12T04:01:40.498028+00:00",
+      "elapsed_seconds": 153.10540690000016,
+      "executed": true,
+      "prepared": true,
+      "native_passed": false,
+      "exit_code": 1,
+      "native_error": "RuntimeError: Native worker failed before native-ready",
+      "passed": false,
+      "failures": [
+        "ValueError: memory_comparison_incomplete"
+      ],
+      "candidate_worker_image": "sha256:aac73d5772fbb2787df8442df8121992969cdc206517207aa6657ba957376a88",
+      "overlay_sha256": "fef4f928deed30ddcbf9ccdb06f4c40318d4b9c9e56a0e2941faa85020678114",
+      "attempt": "subnets",
+      "raw_comparison_sha256": "b52f4a2f89d5ca90e990f5a9ed68bb6620e376582e9e551fbdfbe19a526b3f4d",
+      "raw_native_sha256": "d75ef4b47eedf8e320eba0027ee9b46f1869f55eba33e7d58522226abab609c9",
+      "resources": {},
+      "native_resource_measurements": {},
+      "native_driver_failures": [],
+      "raw_evidence_path": "C:\\projects\\openbexi_spell_plugin\\.qualification\\portal-endurance\\ide-subnets.json",
+      "native_error_frames": [
+        {
+          "phase": "qualification",
+          "error": "RuntimeError: Native worker failed before native-ready",
+          "frames": [
+            {
+              "module": "qualify_v08_native_launch.py",
+              "function": "main",
+              "line": 1645
+            },
+            {
+              "module": "qualify_v08_native_launch.py",
+              "function": "await_event",
+              "line": 313
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "one_hour": "BLOCKED pending the original five-minute prerequisites",
+  "last_retry": "A further handoff retry with the delivered IDE wheel and no foundation run in progress lost contact with the Docker Linux engine. No completed receipt or memory samples are attributed to this retry. The queued IDE repeat was stopped. Both preceding native scenarios have terminal receipts.",
+  "earlier_resource_measurements": "../qualification-20261122/runtime-comparison.json"
+}

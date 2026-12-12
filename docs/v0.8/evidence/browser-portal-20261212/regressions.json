@@ -1,0 +1,201 @@
+{
+  "image": "sha256:509e910592dedece1d466431dff3decbcca4aca3b827ca99ada8d8ffa55bc9a8",
+  "source": {
+    "spell_version": "0.8.0",
+    "spell_commit": "07fa0bdcfcfa0091f8330b24ae506ce3263541c8",
+    "ide_version": "1.2.2",
+    "ide_commit": "8180b2a2cfc294f29b8327950a2e4d68b52356f0",
+    "service_image": "sha256:77579c771e97a6d523ecb8c147270b54cd3bbe1f7e3de473085a051d232b8ca2",
+    "worker_image": "sha256:489ff81aaa52ecbf09b4281499ed00f22fdd8b19e51e133a0202f2bbb6a40413",
+    "builder_image": "sha256:509e910592dedece1d466431dff3decbcca4aca3b827ca99ada8d8ffa55bc9a8",
+    "gateway_base": "sha256:f500c700cb5714a2040064a1a9bc93e3e86ae086cdc28dc65d363161af3ba94e",
+    "wheels": {
+      "openbexi_ide-1.2.2-py3-none-any.whl": "765860bce151ea0f702b65c9c7f16f183d79524d8d3f85cc01afb73a97c30972",
+      "openbexi_spell_server-0.8.0-py3-none-any.whl": "9483c4f95ec509280cd6b5432b9984421ab4cf9ba38fd41311d472f763c56a7f"
+    }
+  },
+  "full_linux": {
+    "tests": 1845,
+    "failures": 6,
+    "errors": 1,
+    "skips": 0,
+    "seconds": 1063.344,
+    "xml_sha256": "160be58f0359592bb83ad6bed1302b892b0f38cd052e44c8e4370f949c3a36cd",
+    "adverse_cases": [
+      {
+        "test": "tests.test_driver_deadline_heartbeats::test_original_concurrent_deadlines_with_live_heartbeats[burst2]",
+        "status": "failure"
+      },
+      {
+        "test": "tests.test_driver_deadline_heartbeats::test_original_concurrent_deadlines_with_live_heartbeats[burst3]",
+        "status": "failure"
+      },
+      {
+        "test": "tests.test_native_bridge_lifecycle::test_blocked_pipe_write_has_deadline_and_cannot_be_repeated",
+        "status": "failure"
+      },
+      {
+        "test": "tests.test_native_driver::test_three_ten_request_bursts_keep_original_receipts_and_no_busy_loss[2]",
+        "status": "failure"
+      },
+      {
+        "test": "tests.test_native_driver::test_three_ten_request_bursts_keep_original_receipts_and_no_busy_loss[3]",
+        "status": "failure"
+      },
+      {
+        "test": "tests.test_native_driver::test_ten_pending_receipts_bound_eleventh_rpc_without_effect[complete]",
+        "status": "failure"
+      },
+      {
+        "test": "tests.test_native_driver::test_handoff_between_real_stages_fences_original_rpc_and_retains_owner",
+        "status": "error"
+      }
+    ]
+  },
+  "affected_deadlines": {
+    "tests": 9,
+    "failures": 2,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 30.818,
+    "xml_sha256": "ac13f15d3c51f3ffef73b92608e0a1cb2816c1bbcbb9eb906bd09fe2ab1a549a",
+    "adverse_cases": [
+      {
+        "test": "tests.test_driver_deadline_heartbeats::test_original_concurrent_deadlines_with_live_heartbeats[burst2]",
+        "status": "failure"
+      },
+      {
+        "test": "tests.test_native_driver::test_three_ten_request_bursts_keep_original_receipts_and_no_busy_loss[2]",
+        "status": "failure"
+      }
+    ]
+  },
+  "dispatch_recovery": {
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 5.845,
+    "xml_sha256": "17e1e2e02e32277cf74482fd92efd0725a5371388733e12929c7d31cf80a78e5",
+    "adverse_cases": []
+  },
+  "intermediate_targeted": {
+    "tests": 273,
+    "failures": 0,
+    "errors": 5,
+    "skips": 0,
+    "seconds": 70.474,
+    "xml_sha256": "14db85d7272dd57e1d6d15efd7ba45520a00635f7716e312f8b48ac3c4e8774b",
+    "adverse_cases": [
+      {
+        "test": "tests.test_browser_workspace::test_browser_routes_are_explicitly_enabled_and_same_origin",
+        "status": "error"
+      },
+      {
+        "test": "tests.test_browser_workspace::test_websocket_replays_only_authorized_events_and_rejects_mutations",
+        "status": "error"
+      },
+      {
+        "test": "tests.test_browser_workspace::test_browser_configuration_requires_an_exact_allowed_gateway_origin[http://localhost]",
+        "status": "error"
+      },
+      {
+        "test": "tests.test_browser_workspace::test_browser_configuration_requires_an_exact_allowed_gateway_origin[https://other.example]",
+        "status": "error"
+      },
+      {
+        "test": "tests.test_browser_workspace::test_browser_configuration_requires_an_exact_allowed_gateway_origin[https://localhost/path]",
+        "status": "error"
+      }
+    ]
+  },
+  "windows_ide": {
+    "tests": 334,
+    "failures": 0,
+    "errors": 0,
+    "skips": 31,
+    "seconds": 700.253,
+    "xml_sha256": "46d906a61b93d6d521d70bb92792cc91c0076f021a82277e2af05c5b306d4e4a",
+    "adverse_cases": []
+  },
+  "resolver_ide_client": {
+    "tests": 90,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 1.13,
+    "xml_sha256": "f12a6723b31a9f34505bf8b391ec9fbc34f6925214c78ce413ec716e8feb31f7",
+    "adverse_cases": []
+  },
+  "earlier_full_linux": {
+    "tests": 1845,
+    "failures": 14,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 841.044,
+    "xml_sha256": "bf0072050e973ddf460b40a360bad481e54b3212ac59730da4da20b0fc85d67c",
+    "adverse_cases": [
+      {
+        "test": "tests.test_driver_deadline_heartbeats::test_original_concurrent_deadlines_with_live_heartbeats[burst2]",
+        "status": "failure"
+      },
+      {
+        "test": "tests.test_driver_deadline_heartbeats::test_original_concurrent_deadlines_with_live_heartbeats[burst3]",
+        "status": "failure"
+      },
+      {
+        "test": "tests.test_services::test_monitored_event_replay_is_bounded_scoped_and_redacted",
+        "status": "failure"
+      },
+      {
+        "test": "tests.test_terminal_settlement::test_observers_see_terminal_lifecycle_without_host_evidence_or_capabilities",
+        "status": "failure"
+      },
+      {
+        "test": "tests.test_v08_memory_experiment::test_exact_overlay_compiles_and_only_changes_the_experiment[45-asan-noswap]",
+        "status": "failure"
+      },
+      {
+        "test": "tests.test_v08_memory_experiment::test_exact_overlay_compiles_and_only_changes_the_experiment[45-optimized-noswap]",
+        "status": "failure"
+      },
+      {
+        "test": "tests.test_v08_memory_experiment::test_exact_overlay_compiles_and_only_changes_the_experiment[45-asan-swap]",
+        "status": "failure"
+      },
+      {
+        "test": "tests.test_v08_memory_experiment::test_exact_overlay_compiles_and_only_changes_the_experiment[45-asan-o2-noswap]",
+        "status": "failure"
+      },
+      {
+        "test": "tests.test_v08_memory_experiment::test_exact_overlay_compiles_and_only_changes_the_experiment[300-asan-noswap]",
+        "status": "failure"
+      },
+      {
+        "test": "tests.test_v08_memory_experiment::test_exact_overlay_compiles_and_only_changes_the_experiment[300-optimized-noswap]",
+        "status": "failure"
+      },
+      {
+        "test": "tests.test_v08_memory_experiment::test_exact_overlay_compiles_and_only_changes_the_experiment[300-asan-swap]",
+        "status": "failure"
+      },
+      {
+        "test": "tests.test_v08_memory_experiment::test_exact_overlay_compiles_and_only_changes_the_experiment[300-asan-o2-noswap]",
+        "status": "failure"
+      },
+      {
+        "test": "tests.test_v08_memory_experiment::test_repeated_overlay_application_is_rejected",
+        "status": "failure"
+      },
+      {
+        "test": "tests.test_v08_memory_experiment::test_optimized_trace_stubs_link_without_sanitizer",
+        "status": "failure"
+      }
+    ]
+  },
+  "notes": [
+    "The two workspace fixture modules have an order dependency in pytest's plugin loading. The separate dispatch-recovery invocation ran all five browser tests successfully.",
+    "The complete frozen Linux regression used server/tests, all original timeouts and the mounted candidate package sources. Six failures and one setup error are preserved. The original foundation budget is 600 seconds.",
+    "Scope of the Windows result is the identical IDE package source tree from the implementation commit. Later changes before image freeze were launcher, host and qualification scripts."
+  ]
+}
