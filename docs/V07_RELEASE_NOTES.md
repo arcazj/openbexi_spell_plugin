@@ -20,8 +20,8 @@ bounded simulator SDK remains 0.1.0. The fresh native sequence passes all 61
 suites and 2,157 checks. All 763 language requirements remain qualified, with
 none open. The installed operational gate passes 90 tests without skips.
 
-See the [exact qualification and artifact hashes](https://github.com/arcazj/openbexi_spell_plugin/blob/v0.7/docs/V07_QUALIFICATION.json),
-[installation and recovery](https://github.com/arcazj/openbexi_spell_plugin/blob/v0.7/docs/V07_INSTALLATION.md)
+See the [exact qualification and artifact hashes](https://github.com/arcazj/openbexi_spell_plugin/blob/109a47af47951e2fa54b60cb408a543b117f7f15/docs/V07_QUALIFICATION.json),
+[installation and recovery](https://github.com/arcazj/openbexi_spell_plugin/blob/109a47af47951e2fa54b60cb408a543b117f7f15/docs/V07_INSTALLATION.md)
 and the [matching Docker desktop](https://github.com/arcazj/openbexi_ide/releases/tag/v1.2.0).
 
 The accepted domain is the GENERIC simulator on a trusted host OS and Docker

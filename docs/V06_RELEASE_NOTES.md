@@ -20,7 +20,7 @@ ASan/UBSan GENERIC simulator runtime; Windows OpenBEXI IDE 1.1.0, IntelliJ IDEA
 capacity and mission-specific qualification remain v0.7 work; stable v1.0 is not
 accepted. The bounded simulator SDK retains its separate 0.1.0 version.
 
-See the [installation and platform matrix](https://github.com/arcazj/openbexi_spell_plugin/blob/v0.6/docs/V06_INSTALLATION.md)
+See the [installation and platform matrix](https://github.com/arcazj/openbexi_spell_plugin/blob/1c8679c64e1ee25d2441b0c10f35678c36367e6c/docs/V06_INSTALLATION.md)
 and [exact acceptance manifest](V06_QUALIFICATION.json). Release assets include
 runtime images, locked build images, offline inputs and portable qualification
 evidence. Failed diagnostics remain retained; the portable manifest identifies

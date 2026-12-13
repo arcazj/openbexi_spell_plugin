@@ -1,6 +1,6 @@
 # Documentation
 
-- [Live demo](https://arcazj.github.io/openbexi_ide/) · [Demo guide](https://github.com/arcazj/openbexi_ide/blob/v1.2.2-rc.1/docs/LIVE_DEMO.md) · [Release tags](RELEASE_TAGS.md)
+- [Live demo](https://arcazj.github.io/openbexi_ide/) · [Demo guide](https://github.com/arcazj/openbexi_ide/blob/main/docs/LIVE_DEMO.md) · [Version history](RELEASE_TAGS.md)
 
 - [Current qualification](v0.8/CURRENT_STATUS.md), [roadmap](../ROADMAP.md) and [deadline/memory investigation](v0.8/CONTEXT_DSS_DEADLINES_20261105.md).
 - [Dependencies and developer verification](DEPENDENCIES.md); [repository cleanup and archive recovery](REPOSITORY_MAINTENANCE.md).
