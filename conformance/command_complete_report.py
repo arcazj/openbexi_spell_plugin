@@ -1,4 +1,5 @@
 """Complete command language contracts after actual routing, limits and verification."""
+from pathlib import Path
 from aggregate_support import ROOT,PREFIX,DIMENSIONS,sha,read,ref,complete_sequence,merge_review_inputs,link_components
 
 MAP={}
@@ -47,7 +48,7 @@ def component_checks(reviewed):
     return link_components(checks,reviewed)
 
 
-def qualify(sequence_path,native_wheel,driver_wheel):
+def qualify(sequence_path,native_wheel,driver_wheel, *, locate=Path, feature_report=None):
     from command_display_composed_report import qualify as feature_review
     from cmd_report import qualify as command_review
     from send_verify_report import qualify as verification_review
@@ -59,21 +60,24 @@ def qualify(sequence_path,native_wheel,driver_wheel):
               'send-verify','send-complete','timing','child-arguments')
     sequence,paths,raws,inputs=complete_sequence(sequence_path,required)
     image,revision=sequence['image'],sequence['source_commit']
-    feature_path=ROOT/'conformance/evidence/command_display_composed.json'
+    feature_path=feature_report or ROOT/'conformance/evidence/command_display_composed.json'
+    assert feature_path.resolve().is_relative_to(ROOT.resolve())
     recorded_features=read(feature_path)
     # The refreshed 573-row report records its own source review revision.
     # Revalidate the current sequence's exact captures at that revision and
     # require the complete report to match, including all source/artifact hashes.
     features=feature_review({name:paths[suite] for name,suite in
         (('scheduling','command-scheduling'),('catalog','command-catalog'),
-         ('group','command-group'),('display','gcs-display'))},image,recorded_features['source_revision'])
+         ('group','command-group'),('display','gcs-display'))},image,
+         revision if feature_report else recorded_features['source_revision'],
+         locate=locate, current_cmd=paths['cmd'] if feature_report else None)
     assert features==recorded_features
     inputs[feature_path.relative_to(ROOT).as_posix()]=sha(feature_path)
     reviewed=dict(command=command_review(raws['cmd']),features=features,
         verification=verification_review(raws['send-verify']),timing=timing_review(raws['timing']),
         complete=complete_review(paths['send-complete'],None,None,None,revision,image,
             native_wheel=native_wheel,driver_wheel=driver_wheel),
-        arguments=arguments_review(paths['child-arguments']),
+        arguments=arguments_review(paths['child-arguments'],locate=locate),
         observation=observation_review(sequence_path,native_wheel,driver_wheel))
     assert reviewed['complete']['composed_wheels']['passed']
     checks=component_checks(reviewed)
@@ -90,7 +94,6 @@ def qualify(sequence_path,native_wheel,driver_wheel):
 
 if __name__=='__main__':
     import argparse,json
-    from pathlib import Path
     parser=argparse.ArgumentParser()
     for name in ('sequence','native-wheel','driver-wheel','output'):parser.add_argument('--'+name,type=Path,required=True)
     args=parser.parse_args();result=qualify(args.sequence,args.native_wheel,args.driver_wheel)

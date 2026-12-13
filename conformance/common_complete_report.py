@@ -1,4 +1,5 @@
 """Cross-family modifiers require every applicable native service family."""
+from pathlib import Path
 from aggregate_support import ROOT,PREFIX,DIMENSIONS,sha,ref,complete_sequence,merge_review_inputs,link_components
 
 MAP={
@@ -40,7 +41,7 @@ def component_checks(reviewed):
     return link_components(checks,reviewed)
 
 
-def qualify(sequence_path,native_wheel,driver_wheel,native_pair):
+def qualify(sequence_path,native_wheel,driver_wheel,native_pair, *, locate=Path, feature_report=None):
     from data_aggregate_report import qualify as data_review
     from database_complete_report import qualify as database_review
     from special_complete_report import qualify as special_review
@@ -56,11 +57,11 @@ def qualify(sequence_path,native_wheel,driver_wheel,native_pair):
     sequence,paths,raws,inputs=complete_sequence(sequence_path,required);image=sequence['image']
     for name in ('common','time'):
         verify_capture(raws[name]['runtime_sources']['integrated'],raws[name]['inputs'],raws[name].get('lf_normalized_inputs'))
-    reviewed=dict(data=data_review(sequence_path),database=database_review(sequence_path,native_wheel,driver_wheel),
+    reviewed=dict(data=data_review(sequence_path),database=database_review(sequence_path,native_wheel,driver_wheel,locate=locate),
         special=special_review(sequence_path,native_wheel,driver_wheel),
         observation=observation_review(sequence_path,native_wheel,driver_wheel),
-        command=command_review(sequence_path,native_wheel,driver_wheel),
-        ui=ui_review(sequence_path,native_wheel,driver_wheel,native_pair),
+        command=command_review(sequence_path,native_wheel,driver_wheel,locate=locate,feature_report=feature_report),
+        ui=ui_review(sequence_path,native_wheel,driver_wheel,native_pair,locate=locate),
         extension=extension_review(paths['driver-extension'],image,native_wheel,driver_wheel),
         common=raws['common'],time=raws['time'],resource=resource_review(raws['resource']),values=values_review(raws['value-units']),
         limits=limit_review(paths['limit-features'],paths['limit'],sequence_path,sequence['source_commit'],image,native_wheel,driver_wheel))

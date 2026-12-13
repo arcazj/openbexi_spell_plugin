@@ -9,6 +9,7 @@ import pytest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'conformance'))
+from replay_inputs import capture
 from database_aggregate_report import validate_component,component_checks,qualify,MINIMA
 
 
@@ -17,7 +18,7 @@ def captured():
     manifest=json.loads((ROOT/'conformance/evidence/database_aggregate_inputs.json').read_bytes())
     records={}
     for name,row in manifest['raw'].items():
-        encoded=Path(row['path']).read_bytes()
+        encoded=capture(row['path']).read_bytes()
         assert hashlib.sha256(encoded).hexdigest()==row['sha256']
         records[name]=json.loads(encoded)
     return records

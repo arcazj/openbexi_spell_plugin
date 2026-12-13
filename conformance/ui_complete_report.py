@@ -1,4 +1,5 @@
 """Whole UI clauses include unrestricted event text and full prompt timeout behavior."""
+from pathlib import Path
 from aggregate_support import ROOT,PREFIX,DIMENSIONS,sha,ref,complete_sequence,merge_review_inputs,link_components
 
 MAP={
@@ -32,7 +33,7 @@ def component_checks(reviewed):
     return link_components(checks,reviewed)
 
 
-def qualify(sequence_path,native_wheel,driver_wheel,native_pair):
+def qualify(sequence_path,native_wheel,driver_wheel,native_pair, *, locate=Path):
     from ui_native_review import review as ui_review
     from prompt_timeout_report import qualify as timed_review
     from prompt_complete_review import review as complete_review
@@ -47,7 +48,7 @@ def qualify(sequence_path,native_wheel,driver_wheel,native_pair):
     flow=raws['flow'];assert flow['controller_exit_code']==0
     verify_capture(flow['runtime_sources']['integrated'],flow['inputs'])
     reviewed=dict(ui=ui_review(paths['ui'],image),
-        timed=timed_review(paths['prompt-timeout'],ROOT/'conformance/evidence/prompt_timeout_baseline.json',native_pair),
+        timed=timed_review(paths['prompt-timeout'],ROOT/'conformance/evidence/prompt_timeout_baseline.json',native_pair,locate=locate),
         complete=complete_review(paths['prompt-complete'],image,native_wheel,driver_wheel),
         event=event_review(paths['events'],image,native_wheel,driver_wheel),resource=resource_review(raws['resource']),flow=flow)
     checks=component_checks(reviewed);merge_review_inputs(inputs,reviewed.values())

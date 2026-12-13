@@ -1,5 +1,6 @@
 """Real TCP effects with separate DSS PID; no native worker qualification implied."""
 
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -8,14 +9,16 @@ import socket
 import subprocess
 import sys
 import threading
+import time
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from dataclasses import replace
 
 import pytest
 
 from openbexi_spell_server.contracts import Fault, policy
-from openbexi_spell_server.effects import DriverGate, EffectAdmission
+from openbexi_spell_server.effects import DriverGate, EffectAdmission, provenance
 from openbexi_spell_server.authority import ExecutionAuthority
 from openbexi_spell_server.store import ContextStore
 from test_authority import Client, PERMISSIONS, SLOTS, worker_start
@@ -123,6 +126,120 @@ def command(dss, bound):
 
 def states(gate):
     return gate.db.execute("SELECT stage,state FROM effect_intents ORDER BY rowid").fetchall()
+
+
+@pytest.mark.parametrize("case", ["normal", "duplicate", "revoke", "driver_failure"])
+def test_queued_intents_share_commits_but_never_send_authority(gate, case, monkeypatch):
+    _, _, first = admission(gate)
+    second = first if case == "duplicate" else replace(first, operation=str(uuid.uuid4()))
+    trace = []
+    gate.db.set_trace_callback(trace.append)
+    checks = []
+    live = gate._live
+
+    def check(grant, binding):
+        live(grant, binding)
+        checks.append(threading.get_ident())
+        if case == "revoke" and len(checks) == 4:
+            raise Fault(403, "worker_grant_fenced")
+
+    monkeypatch.setattr(gate, "_live", check)
+    if case == "driver_failure":
+        # An inconsistent driver ledger must prevent both writes, even if
+        # only the second row conflicts with a previously committed record.
+        with gate._transaction() as db:
+            db.execute(
+                "INSERT INTO effect_intents VALUES(?, 'TRANSPORT', ?, ?, ?, 'SENT', NULL)",
+                (second.operation, first.grant.execution_id, provenance(first.grant), "a" * 64),
+            )
+
+    with socket.socket() as listener:
+        listener.bind(("127.0.0.1", 0))
+        listener.listen()
+        gate.bindings["simulator"] = listener.getsockname()
+        with (
+            socket.create_connection(listener.getsockname()) as sender,
+            listener.accept()[0] as receiver,
+            ThreadPoolExecutor(max_workers=2) as pool,
+        ):
+            with gate.lock:
+                pending = []
+                for bound, packet in ((first, b"a"), (second, b"b")):
+                    pending.append(pool.submit(bound.send, "TRANSPORT", sender, packet))
+                    until = time.monotonic() + 2
+                    while len(gate.lock.queued()) != len(pending):
+                        assert time.monotonic() < until
+                        time.sleep(0.002)
+            if case == "driver_failure":
+                for task in pending:
+                    with pytest.raises(Fault):
+                        task.result(timeout=3)
+                assert gate.failed and gate.store.failed
+            else:
+                pending[0].result(timeout=3)
+                if case == "normal":
+                    pending[1].result(timeout=3)
+                    assert trace.count("COMMIT") == 3
+                    assert len(checks) == 4 and checks[0] == checks[1] == checks[2] != checks[3]
+                else:
+                    with pytest.raises(Fault) as denied:
+                        pending[1].result(timeout=3)
+                    assert denied.value.code == (
+                        "effect_replay_denied" if case == "duplicate" else "worker_grant_fenced"
+                    )
+            sender.shutdown(socket.SHUT_WR)
+            receiver.settimeout(2)
+            assert receiver.makefile("rb").read() == {"normal": b"ab", "driver_failure": b""}.get(
+                case, b"a"
+            )
+    if case == "revoke":
+        assert states(gate) == [("TRANSPORT", "SENT"), ("TRANSPORT", "UNCERTAIN")]
+    if case == "duplicate":
+        assert states(gate) == [("TRANSPORT", "SENT")]
+
+
+@pytest.mark.parametrize("mismatch", [False, True])
+def test_pending_receipts_share_commit_only_if_both_ledgers_agree(gate, mismatch):
+    _, _, bound = admission(gate)
+    grant = bound.grant
+    operations = [str(uuid.uuid4()) for _ in range(2)]
+    sql = "INSERT INTO effect_intents VALUES (?, 'TRANSPORT', ?, ?, ?, 'SENT', NULL)"
+    with gate.store.transaction(), gate._transaction() as db:
+        for index, operation in enumerate(operations):
+            key = operation, grant.execution_id, provenance(grant)
+            gate.store.db.execute(sql, (*key, "f" * 64))
+            db.execute(sql, (*key, ("e" if mismatch and index else "f") * 64))
+    trace = []
+    gate.db.set_trace_callback(trace.append)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        with gate.lock:
+            futures = [
+                pool.submit(gate.settle, grant, op, "TRANSPORT", op.encode()) for op in operations
+            ]
+            deadline = time.monotonic() + 2
+            while True:
+                with gate._receipts_lock:
+                    if len(gate._receipts) == 2:
+                        break
+                assert time.monotonic() < deadline
+                time.sleep(0.002)
+        for future in futures:
+            if mismatch:
+                with pytest.raises(Fault):
+                    future.result(timeout=3)
+            else:
+                future.result(timeout=3)
+    gate.db.set_trace_callback(None)
+    if not mismatch:
+        assert trace.count("COMMIT") == 1
+    for db in (gate.store.db, gate.db):
+        rows = db.execute("SELECT operation,state,receipt_hash FROM effect_intents").fetchall()
+        assert len(rows) == 2
+        for operation, state, digest in rows:
+            if mismatch:
+                assert state != "ACKED" and digest is None
+            else:
+                assert state == "ACKED" and digest == hashlib.sha256(operation.encode()).hexdigest()
 
 
 def test_independent_dss_process_five_correlated_receipts_and_no_replay(gate, dss):

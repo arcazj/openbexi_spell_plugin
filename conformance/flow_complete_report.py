@@ -1,4 +1,5 @@
 """Complete sub-procedure clauses require native modes, library and visible source."""
+from pathlib import Path
 from aggregate_support import ROOT,PREFIX,DIMENSIONS,sha,read,ref,complete_sequence,merge_review_inputs,link_components
 
 MAP={}
@@ -48,7 +49,7 @@ def component_checks(reviewed):
     return link_components(checks,reviewed)
 
 
-def qualify(sequence_path,native_wheel,driver_wheel):
+def qualify(sequence_path,native_wheel,driver_wheel, *, locate=Path):
     from procedure_library_review import review as library_review
     from child_start_report import qualify as start_review
     from child_return_report import qualify as return_review
@@ -65,7 +66,7 @@ def qualify(sequence_path,native_wheel,driver_wheel):
         returns=return_review(paths['child-start'],paths['child-modes'],image),
         execution=execution_review(paths['child-start'],paths['child-modes'],image),
         policy=policy_review(paths['child-policy'],paths['child-start'],paths['child-modes'],image),
-        arguments=arguments_review(paths['child-arguments']),
+        arguments=arguments_review(paths['child-arguments'],locate=locate),
         visibility=visibility_review(paths['child-visibility'],image,native_wheel,driver_wheel))
     checks=component_checks(reviewed)
     assert len(MAP)==15

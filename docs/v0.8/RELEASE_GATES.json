@@ -6,6 +6,19 @@
     "condition": "Full mandatory acceptance criteria pass at the exact SPELL and companion IDE source identities; no further routine publication confirmation required",
     "production_migration_authorized": false
   },
+  "redesigned_local_simulator": {
+    "decision": "HOLD",
+    "scope": "Local working tree with three simulated maneuvers, telemetry replay and focused reruns across changes. No real GCS or production migration.",
+    "ide_evidence": "openbexi_ide/docs/evidence/spell-maneuvers-20261212/ledger.json",
+    "local_cases": {"PASS": 37, "BLOCKED": 3},
+    "open_cases": ["OPS-01", "OPS-02", "OPS-03"],
+    "controller_limit": 1,
+    "monitor_default": 2,
+    "monitor_limit_configurable": true,
+    "dispatch": "Scheduled even without an attending controller. Manual runs await Resume before procedure work.",
+    "disconnect": "Release the connection binding and retain the running execution and its owner.",
+    "linux_source_tests": {"passed": 1846, "failed": 1, "elapsed_seconds": 856.52, "limit_seconds": 600, "failed_case": "test_three_ten_request_bursts_keep_original_receipts_and_no_busy_loss[2]", "driver_rerun_passed": 52}
+  },
   "browser_portal_candidate": {
     "subjects": {
       "spell_version": "0.8.0",

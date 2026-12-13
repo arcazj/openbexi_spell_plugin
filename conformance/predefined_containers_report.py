@@ -21,8 +21,8 @@ sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 read=lambda p:json.loads(p.read_bytes())
 
 
-def qualify(dta_path,ipc_path,child_path,image):
-    dta=read(dta_path);ipc=read(ipc_path);child=qualify_children(child_path)
+def qualify(dta_path,ipc_path,child_path,image, *, locate=Path):
+    dta=read(dta_path);ipc=read(ipc_path);child=qualify_children(child_path, locate=locate)
     inputs={};checks={}
     for prefix,path,report,minimum in (
             ('dta',dta_path,dta,68),('ipc',ipc_path,ipc,64),('child',child_path,child,10)):

@@ -10,17 +10,18 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'conformance'))
+from replay_inputs import capture, evidence
 from database_values_composed_report import CONTRACT, qualify
 
 
 @pytest.fixture(scope='module')
 def proof():
-    record = json.loads((ROOT / 'conformance/evidence/database_values_composed.json').read_bytes())
+    record = evidence('database_values_composed')
     return (Path(record['raw']['values']['path']), Path(record['raw']['user']['path']), record['runtime_image'])
 
 
 def test_composed_proof_qualifies_only_the_p83_database_literal(proof):
-    report = qualify(*proof)
+    report = qualify(*proof, locate=capture)
     assert report['qualified_contracts'] == [CONTRACT]
     assert {row['dimension'] for row in report['checks'].values()} == {'positive', 'boundary', 'failure', 'recovery'}
     assert report['regressions'] == {'values_and_import': 24, 'user_persistence': 20, 'user_prompts': 2}
@@ -39,7 +40,7 @@ def test_altered_installed_observations_are_rejected(proof, tmp_path, mutation):
     target.write_text(json.dumps(report), encoding='utf-8')
     args = list(proof)
     args[index] = target
-    qualify(*args)
+    qualify(*args, locate=capture)
     if mutation == 'failed':
         report['checks']['octal-values']['passed'] = False
     elif mutation == 'missing-regression':
@@ -71,4 +72,4 @@ def test_altered_installed_observations_are_rejected(proof, tmp_path, mutation):
         (tmp_path / 'workspace.tar').write_bytes(b'changed archive')
     target.write_text(json.dumps(report), encoding='utf-8')
     with pytest.raises((AssertionError, ValueError, tarfile.ReadError)):
-        qualify(*args)
+        qualify(*args, locate=capture)

@@ -21,11 +21,11 @@ def reference(path):
     return {'path': str(path.resolve()), 'sha256': sha(path)}
 
 
-def qualify(raw_path, baseline_path, pair_path):
+def qualify(raw_path, baseline_path, pair_path, *, locate=Path):
     raw = json.loads(raw_path.read_bytes())
     baseline = json.loads(baseline_path.read_bytes())
     pair = json.loads(pair_path.read_bytes())
-    original_path = Path(baseline['raw']['path'])
+    original_path = locate(baseline['raw']['path'])
     assert sha(original_path) == baseline['raw']['sha256']
     original = json.loads(original_path.read_bytes())
     for key in ('runtime_image', 'inputs', 'checks', 'controller_exit_code'):

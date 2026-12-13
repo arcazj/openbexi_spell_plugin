@@ -14,6 +14,7 @@ import os
 from pathlib import Path
 import socket
 import sqlite3
+import threading
 import time
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass
@@ -30,6 +31,26 @@ def provenance(grant):
     token = fields.pop("token")
     fields["token_sha256"] = hashlib.sha256(token.encode("ascii")).hexdigest()
     return canonical(fields).decode()
+
+
+@dataclass(eq=False)
+class _Intent:
+    grant: StartGrant
+    binding: str
+    values: tuple
+    deadline: float | None
+    reserved: bool = False
+    committed: bool = False
+
+
+@dataclass(eq=False)
+class _Receipt:
+    grant: StartGrant
+    operation: str
+    stage: str
+    digest: str
+    committed: bool = False
+    failed: bool = False
 
 
 class DriverGate:
@@ -49,6 +70,8 @@ class DriverGate:
                 raise ValueError("Invalid driver endpoint")
             self.bindings[name] = (host, port)
         self.lock, self.failed = LedgerMutex(), False
+        self._receipts_lock = threading.Lock()
+        self._receipts: dict[_Receipt, None] = {}
         self.db = None
         self.guard = None
         directory = Path(directory)
@@ -123,6 +146,56 @@ class DriverGate:
         ):
             raise Fault(403, "driver_binding_fenced")
 
+    def _reserve_intents(self, first):
+        """Commit a bounded prefix of independent intents. No sockets or permissions transfer."""
+        pending = []
+        sql = "INSERT INTO effect_intents VALUES(?,?,?,?,?,'INTENT',NULL)"
+        with self.store.transaction():
+            db = self.store.db
+            available = (
+                self.capacity - db.execute("SELECT COUNT(*) FROM effect_intents").fetchone()[0]
+            )
+            for item in (first, *self.lock.queued()):
+                # Never skip over settlement, fencing, an invalid request or
+                # a previous reservation. Do not wait for more work to arrive.
+                if not isinstance(item, _Intent) or item.reserved or len(pending) == 10:
+                    break
+                operation, stage, execution, origin, _ = item.values
+                try:
+                    if item.deadline is not None and time.monotonic() >= item.deadline:
+                        raise Fault(503, "effect_deadline_expired")
+                    self._live(item.grant, item.binding)
+                    if db.execute(
+                        "SELECT 1 FROM effect_intents WHERE operation=? AND stage=?",
+                        (operation, stage),
+                    ).fetchone():
+                        raise Fault(409, "effect_replay_denied")
+                    if len(pending) >= available:
+                        raise Fault(503, "effect_capacity_reached")
+                    previous = db.execute(
+                        "SELECT execution_id,provenance FROM effect_intents WHERE operation=? LIMIT 1",
+                        (operation,),
+                    ).fetchone()
+                    if previous and (previous[0] != execution or previous[1] != origin):
+                        raise Fault(409, "effect_operation_binding_conflict")
+                except Fault:
+                    if item is first:
+                        raise
+                    break
+                db.execute(sql, item.values)
+                pending.append(item)
+        for item in pending:
+            item.reserved = True
+        with self._transaction() as db:
+            if (
+                db.execute("SELECT COUNT(*) FROM effect_intents").fetchone()[0] + len(pending)
+                > self.capacity
+            ):
+                raise Fault(503, "effect_capacity_reached")
+            db.executemany(sql, (item.values for item in pending))
+        for item in pending:
+            item.committed = True
+
     def send(self, grant, binding, operation, stage, connection, packet, *, deadline=None):
         """Trusted adapter only: actual sendall shares the controller-change mutex."""
         import uuid
@@ -152,48 +225,17 @@ class DriverGate:
             provenance(grant),
             hashlib.sha256(packet).hexdigest(),
         )
-        # One ledger writer precedes the execution mutex. No thread may hold
-        # the execution mutex while waiting behind another ledger writer. The
-        # driver releases this lock before any receipt wait in the transport.
-        with self.lock:
-            if deadline is not None and time.monotonic() >= deadline:
-                raise Fault(503, "effect_deadline_expired")
-            # Both durable intents precede final write admission. Ledger work does
-            # not authorize effects and must not occupy the short actual-send mutex.
-            with self.lock:
-                with self.store.transaction():
-                    self._live(grant, binding)
-                    if self.store.db.execute(
-                        "SELECT 1 FROM effect_intents WHERE operation=? AND stage=?",
-                        (operation, stage),
-                    ).fetchone():
-                        raise Fault(409, "effect_replay_denied")
-                    if (
-                        self.store.db.execute("SELECT COUNT(*) FROM effect_intents").fetchone()[0]
-                        >= self.capacity
-                    ):
-                        raise Fault(503, "effect_capacity_reached")
-                    previous = self.store.db.execute(
-                        "SELECT execution_id,provenance FROM effect_intents WHERE operation=? LIMIT 1",
-                        (operation,),
-                    ).fetchone()
-                    if previous and (
-                        previous["execution_id"] != grant.execution_id
-                        or previous["provenance"] != provenance(grant)
-                    ):
-                        raise Fault(409, "effect_operation_binding_conflict")
-                    self.store.db.execute(
-                        "INSERT INTO effect_intents VALUES(?,?,?,?,?,'INTENT',NULL)", values
-                    )
+        intent = _Intent(grant, binding, values, deadline)
+        with self.lock.request(intent):
             uncertainty_recorded = False
             try:
-                with self._transaction() as db:
-                    if (
-                        db.execute("SELECT COUNT(*) FROM effect_intents").fetchone()[0]
-                        >= self.capacity
-                    ):
-                        raise Fault(503, "effect_capacity_reached")
-                    db.execute("INSERT INTO effect_intents VALUES(?,?,?,?,?,'INTENT',NULL)", values)
+                if not intent.reserved:
+                    self._reserve_intents(intent)
+                if not intent.committed:
+                    # The authority ledger committed but the driver did not.
+                    raise Fault(503, "effect_ledgers_disagree")
+                # Only this request's original thread can send. A queued
+                # reservation is never evidence of current authority.
                 with self.authority._execution_lock(grant.execution_id):
                     try:
                         with self.store.transaction(write=False):
@@ -231,7 +273,7 @@ class DriverGate:
                         uncertainty_recorded = True
                         raise
             except BaseException:
-                if not uncertainty_recorded:
+                if intent.reserved and not uncertainty_recorded:
                     self.uncertain(grant, operation, stage)
                 raise
 
@@ -304,43 +346,76 @@ class DriverGate:
             or not 1 <= len(receipt) <= 65536
         ):
             raise Fault(400, "invalid_effect_receipt")
-        receipt_hash = hashlib.sha256(receipt).hexdigest()
+        receipt_record = _Receipt(grant, operation, stage, hashlib.sha256(receipt).hexdigest())
+        # Share only the disk commits of receipts already waiting for this
+        # writer. Never wait for a batch, move a send, or acknowledge an intent
+        # before BOTH ledgers commit. Other executions retain separate commits.
         try:
+            with self._receipts_lock:
+                if len(self._receipts) >= LedgerMutex.CAPACITY:
+                    raise Fault(503, "driver_ledger_busy")
+                self._receipts[receipt_record] = None
             with self.lock:
-                with self.store.transaction(write=False):
-                    row = self.store.db.execute(
-                        "SELECT * FROM effect_intents WHERE operation=? AND stage=?",
-                        (operation, stage),
-                    ).fetchone()
-                    if (
-                        row is None
-                        or row["execution_id"] != grant.execution_id
-                        or row["provenance"] != provenance(grant)
-                        or row["state"] != "SENT"
-                    ):
-                        raise Fault(409, "effect_receipt_fenced")
-                with self._transaction() as db:
-                    changed = db.execute(
-                        "UPDATE effect_intents SET state='ACKED',receipt_hash=? WHERE operation=? AND stage=? AND state='SENT' AND execution_id=? AND provenance=? AND packet_hash=?",
-                        (
-                            receipt_hash,
-                            operation,
-                            stage,
-                            grant.execution_id,
-                            row["provenance"],
-                            row["packet_hash"],
-                        ),
-                    ).rowcount
-                    if changed != 1:
-                        raise Fault(409, "effect_ledgers_disagree")
-                with self.store.transaction():
-                    self.store.db.execute(
-                        "UPDATE effect_intents SET state='ACKED',receipt_hash=? WHERE operation=? AND stage=?",
-                        (receipt_hash, operation, stage),
-                    )
+                if receipt_record.failed:
+                    raise Fault(503, "effect_ledgers_disagree")
+                if not receipt_record.committed:
+                    self._commit_receipts(receipt_record)
         except BaseException:
             self.uncertain(grant, operation, stage)
             raise
+        finally:
+            with self._receipts_lock:
+                self._receipts.pop(receipt_record, None)
+
+    def _commit_receipts(self, first):
+        # Caller holds the FIFO ledger lock. A driver ledger mismatch
+        # invalidates the entire pending batch for this grant.
+        with self._receipts_lock:
+            pending = list(self._receipts)
+        grant = first.grant
+        origin = provenance(grant)
+        batch = {}
+        seen = set()
+        with self.store.transaction(write=False):
+            for item in (first, *pending):
+                if item.failed or item.committed or item.grant != grant:
+                    continue
+                key = item.operation, item.stage
+                if key in seen:
+                    continue
+                row = self.store.db.execute(
+                    "SELECT packet_hash FROM effect_intents WHERE operation=? AND stage=? "
+                    "AND execution_id=? AND provenance=? AND state='SENT'",
+                    (*key, grant.execution_id, origin),
+                ).fetchone()
+                if row is None:
+                    if item is first:
+                        raise Fault(409, "effect_receipt_fenced")
+                    continue
+                seen.add(key)
+                batch[item] = (item.digest, *key, grant.execution_id, origin, row["packet_hash"])
+                if len(batch) == 10:
+                    break
+        sql = (
+            "UPDATE effect_intents SET state='ACKED',receipt_hash=? "
+            "WHERE operation=? AND stage=? AND execution_id=? AND provenance=? "
+            "AND packet_hash=? AND state='SENT'"
+        )
+        try:
+            with self._transaction() as db:
+                if db.executemany(sql, batch.values()).rowcount != len(batch):
+                    raise Fault(409, "effect_ledgers_disagree")
+            with self.store.transaction():
+                if self.store.db.executemany(sql, batch.values()).rowcount != len(batch):
+                    raise Fault(409, "effect_ledgers_disagree")
+        except BaseException:
+            # No caller retries a partially committed batch. Each waiting
+            # caller performs the original uncertain-effect fencing on return.
+            for item in batch:
+                item.failed = True
+            raise
+        for item in batch:
+            item.committed = True
 
     def uncertain(self, grant, operation, stage):
         try:

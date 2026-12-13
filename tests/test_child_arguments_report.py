@@ -7,16 +7,17 @@ import pytest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'conformance'))
+from replay_inputs import capture, evidence
 from child_arguments_report import CONTRACTS, qualify
 
 
 def raw_path():
-    canonical=json.loads((ROOT/'conformance/evidence/child_arguments.json').read_bytes())
+    canonical=evidence('child_arguments')
     return Path(canonical['raw']['path'])
 
 
 def test_native_arguments_qualify_only_the_declared_examples_and_syntax():
-    report=qualify(raw_path())
+    report=qualify(raw_path(), locate=capture)
     assert set(report['qualified_contracts'])==CONTRACTS
     assert len(report['checks'])==10
     assert not report['full_v05_accepted'] and not report['full_v06_accepted']
@@ -45,4 +46,4 @@ def test_incomplete_or_altered_argument_evidence_is_rejected(tmp_path,mutation):
     target=tmp_path/'result.json'
     target.write_text(json.dumps(report))
     with pytest.raises((AssertionError,ValueError)):
-        qualify(target)
+        qualify(target, locate=capture)

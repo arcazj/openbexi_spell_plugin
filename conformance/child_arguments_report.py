@@ -20,7 +20,7 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def qualify(raw_path):
+def qualify(raw_path, *, locate=Path):
     raw=json.loads(raw_path.read_bytes())
     validate_report(raw_path,raw['runtime_image'],len(CASES))
     assert raw['passed'] and not raw['timed_out']
@@ -56,12 +56,12 @@ def qualify(raw_path):
     report=deepcopy(raw)
     correction_path=ROOT/'conformance/evidence/child_arguments_harness.json'
     correction=json.loads(correction_path.read_bytes())
-    rejected_path=Path(correction['raw']['path'])
+    rejected_path=locate(correction['raw']['path'])
     assert sha(rejected_path)==correction['raw']['sha256']
     rejected=json.loads(rejected_path.read_bytes())
     assert len(rejected['checks'])==8
     assert {name for name,row in rejected['checks'].items() if row['passed']}=={'arguments:failure'}
-    missing_path=Path(correction['missing_key_assumption']['path'])
+    missing_path=locate(correction['missing_key_assumption']['path'])
     assert sha(missing_path)==correction['missing_key_assumption']['sha256']
     missing=json.loads(missing_path.read_bytes())
     assert {name for name,row in missing['checks'].items() if not row['passed']}=={'access:failure','access:recovery'}

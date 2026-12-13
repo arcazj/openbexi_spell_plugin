@@ -4,6 +4,10 @@ Optional native SPELL integration for OpenBEXI IDE, IntelliJ IDEA and PyCharm, w
 
 ## Current status
 
+**SPELL v0.8 remains on hold.** All 1,853 Linux server tests passed in 888.54 seconds against a 600-second limit. The installed native reference runtime passed all [763 SPELL 2.4.4 requirements](conformance/evidence/v08-d031c3054a3ca961/gate.json) across [47 renewed reports](conformance/evidence/v08-d031c3054a3ca961/renewal.json). All 47 reports passed revalidation. The integrated portal simulation exercised all 763 requirements in 141 procedures. The delivered worker has four open failures for named limits, ranging, memory images and scheduled commands. See [current qualification status](docs/v0.8/CURRENT_STATUS.md) for the release decision.
+
+### Earlier December browser candidate
+
 The December Docker candidate runs SPELL 0.8.0 with the IDE 1.2.2 timeline resolver. Edge and Chrome passed the simulator operator workflow on the same image available in the local deployment. The full release remains on hold. [Browser workflow and release verdict](docs/v0.8/evidence/browser-portal-20261212/README.md)
 
 ### November joint candidate

@@ -28,7 +28,7 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def qualify(values_path, user_path, image):
+def qualify(values_path, user_path, image, *, locate=Path):
     values, user = (json.loads(path.read_bytes()) for path in (values_path, user_path))
     inputs = {}
     for path, report, cases in ((values_path, values, CASES), (user_path, user, USER_CASES)):
@@ -95,7 +95,7 @@ def qualify(values_path, user_path, image):
         proof_bytes = subprocess.check_output(['git','show',FORMAT_DONOR+
             ':conformance/evidence/database_format_review.json'],cwd=ROOT)
         proof = json.loads(proof_bytes)
-        original_path = Path(proof['raw']['formats']['path'])
+        original_path = locate(proof['raw']['formats']['path'])
         assert sha(original_path) == proof['raw']['formats']['sha256']
         original = json.loads(original_path.read_bytes())
         expected = original['runtime_sources']['overlay']['manifest'][source['name']]

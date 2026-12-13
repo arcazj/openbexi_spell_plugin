@@ -1,4 +1,5 @@
 """Qualify the whole database chapter only after all backends and formats pass."""
+from pathlib import Path
 from aggregate_support import ROOT,PREFIX,DIMENSIONS,read,ref,sha,complete_sequence,merge_review_inputs,link_components
 
 ADDITIONAL = ('EXAMPLE-138','SECTION-4-15-2-097','SECTION-4-15-095',
@@ -37,7 +38,7 @@ def combined_checks(base,formats,values,procedure):
         'octal-and-values':values,'complete-operations':base,'procedure-dictionary':procedure})
 
 
-def qualify(sequence_path,native_wheel,driver_wheel):
+def qualify(sequence_path,native_wheel,driver_wheel, *, locate=Path):
     from database_aggregate_report import qualify as operations_review
     from database_format_review import review as format_review
     from database_values_composed_report import qualify as values_review
@@ -48,7 +49,7 @@ def qualify(sequence_path,native_wheel,driver_wheel):
     base=operations_review(sequence_path,native_wheel,driver_wheel)
     formats=format_review({'formats':paths['database-formats']},None,None,None,
         sequence['source_commit'],image,native_wheel=native_wheel,driver_wheel=driver_wheel)
-    values=values_review(paths['database-values'],paths['user-database'],image)
+    values=values_review(paths['database-values'],paths['user-database'],image,locate=locate)
     procedure=proc_review(paths['proc-metadata'],paths['proc-lifecycle'],image)
     assert formats['composed_wheels']['passed']
     checks=combined_checks(base,formats,values,procedure)
@@ -67,7 +68,6 @@ def qualify(sequence_path,native_wheel,driver_wheel):
 
 if __name__=='__main__':
     import argparse,json
-    from pathlib import Path
     parser=argparse.ArgumentParser()
     for name in ('sequence','native-wheel','driver-wheel','output'):parser.add_argument('--'+name,type=Path,required=True)
     args=parser.parse_args();result=qualify(args.sequence,args.native_wheel,args.driver_wheel)

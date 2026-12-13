@@ -20,11 +20,25 @@ sha, read, ref = commands.sha, commands.read, commands.ref
 
 
 def review_successors(native, driver, expected):
-    """Keep frozen donor identities, allowing only the two exact v0.6 fixes."""
+    """Verify exact source successors against their own frozen donor records."""
     native_sources = {name: {label+'_sha256':digest for label,digest in row.items()}
                       for name,row in expected['native'].items()}
     driver_sources = dict(expected['driver'])
     corrections = {}
+    if 'legacy_compare_patches.py' in native['recipes']:
+        from legacy_compare_composed_report import comparison_sources
+        legacy, stages, proof = comparison_sources(native)
+        for name, row in legacy['sources'].items():
+            previous = native_sources[name]
+            assert previous['original_sha256'] == row['original_sha256']
+            assert previous['patched_sha256'] == row['patched_sha256']
+            assert previous['ported_sha256'] == native['sources'][name]['ported_sha256']
+            if proof['portable_revision']:
+                new = native['sources'][name]['patched_sha256']
+                corrections[name] = dict(before_sha256=previous['patched_sha256'], after_sha256=new,
+                    recipe='legacy_compare_syntax.py',recipe_sha256=native['recipes']['legacy_compare_syntax.py']['sha256'],
+                    donor=proof)
+                previous['patched_sha256'] = new
     for name, donor in native_sources.items():
         if native['sources'][name] == donor:
             continue
@@ -64,12 +78,17 @@ def review_successors(native, driver, expected):
     return native_sources,driver_sources,corrections
 
 
-def qualify(paths, image, revision):
+def qualify(paths, image, revision, *, locate=Path, current_cmd=None):
     assert set(paths) == {'scheduling', 'catalog', 'group', 'display'}
-    command_donor = commands.qualify(read(ROOT/'conformance/evidence/command_feature_inputs.json'))
+    manifest = read(ROOT/'conformance/evidence/command_feature_inputs.json')
+    for item in manifest.values():
+        for field in ('path', 'overlay'):
+            if field in item:
+                item[field] = str(locate(item[field]))
+    command_donor = commands.qualify(manifest)
     display_record = read(ROOT/'conformance/evidence/display.json')
-    display_donor = displays.qualify(Path(display_record['raw']['path']), Path(display_record['baseline']['path']),
-        display_record['runtime_image'], Path(display_record['overlay_manifest']['path']).parent,
+    display_donor = displays.qualify(locate(display_record['raw']['path']), locate(display_record['baseline']['path']),
+        display_record['runtime_image'], locate(display_record['overlay_manifest']['path']).parent,
         display_record['baseline_revision'], display_record['source_revision'])
     assert command_donor['passed'] and display_donor['passed']
     inputs, checks, raw, artifacts = {}, {}, {}, {}
@@ -123,7 +142,20 @@ def qualify(paths, image, revision):
     selected = {name: value for name,value in golden.items()
         if name.endswith('.py') and application_source(name)}
     correction = read(ROOT/'conformance/evidence/command_routing_validation.json')
-    assert correction == routing.review(Path(correction['candidate']['path']), image, revision)
+    # Verify the published regression and its original counterexample first.
+    # A new image also needs its own full 54-case run against that baseline.
+    for key in ('baseline', 'candidate'):
+        correction[key]['path'] = str(locate(correction[key]['path']).resolve())
+    baseline = Path(correction['baseline']['path'])
+    assert correction == routing.review(Path(correction['candidate']['path']),
+        correction['runtime_image'], correction['source_revision'], baseline_path=baseline)
+    if current_cmd is not None:
+        fresh = routing.review(current_cmd, image, revision, baseline_path=baseline)
+        for key in ('source', 'before_sha256', 'after_sha256', 'baseline', 'baseline_artifacts',
+                    'previous_source_revision', 'correction_revision'):
+            assert fresh[key] == correction[key], key
+        correction = fresh
+    assert correction['runtime_image'] == image and correction['source_revision'] == revision
     corrected = correction['source'].removeprefix('driver_plugin/src/')
     assert selected[corrected] == correction['before_sha256']
     selected[corrected] = correction['after_sha256']
@@ -139,6 +171,9 @@ def qualify(paths, image, revision):
         assert expected['generator_sha256'] == sha(ROOT/'distribution/record_qualified_sources.py')
         assert {key:value['patched_sha256'] for key,value in python['sources'].items()} == expected['python']
         native_sources,driver_sources,successors = review_successors(native,driver,expected)
+        if 'legacy_compare_patches.py' in native['recipes']:
+            helper = 'conformance/legacy_compare_composed_report.py'
+            inputs[helper] = sha(ROOT/helper)
         for key,value in native_sources.items():assert native['sources'][key] == value
         for key,value in driver_sources.items():assert driver['python_sources'][key] == value
         selected.update(expected['python']); selected.update(driver_sources)
@@ -160,6 +195,18 @@ def qualify(paths, image, revision):
             if member.endswith('.py'):assert driver['python_sources'][member] == digest, member
             direct[member] = selected[member] = inputs[source] = digest
         expected_names.update(direct)
+        if revision == '6bb3edb39a56d74976642bce3ea131b18f7212d7':
+            # The v0.8 driver added four modules and updated the viewer and server.
+            # Compare package files against the pinned tree independently of the wheel.
+            for module in ('context_driver', 'context_server', 'fenced_transport',
+                           'operational_journal', 'display_viewer', 'server'):
+                member = 'openbexi_spell_dss/' + module + '.py'
+                source = 'driver_plugin/src/' + member
+                body = subprocess.check_output(['git', 'show', revision+':'+source], cwd=ROOT)
+                digest = hashlib.sha256(body).hexdigest()
+                assert sha(ROOT/source) == driver['python_sources'][member] == runtime['installed'][member] == digest
+                direct[member] = selected[member] = inputs[source] = digest
+                expected_names.add(member)
         source_extension = dict(commit=revision_id, path=name, sha256=commands.sha(ROOT/name),
                                 direct_driver_sources=direct,successors=successors)
     assert {n for n in runtime['installed'] if application_source(n)} == expected_names

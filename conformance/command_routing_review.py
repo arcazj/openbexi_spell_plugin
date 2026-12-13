@@ -54,8 +54,8 @@ def capture(path, revision):
     return raw, {name: sha(workspace/name) for name in files}
 
 
-def review(path, image, revision):
-    assert sha(BASELINE) == 'ad4935996fb532d9d4f6c4f1c9ea1078b8354b849c7c61c1efe49c65b3934350'
+def review(path, image, revision, *, baseline_path=BASELINE):
+    assert sha(baseline_path) == 'ad4935996fb532d9d4f6c4f1c9ea1078b8354b849c7c61c1efe49c65b3934350'
     before = source_bytes(ROOT, SOURCE, BEFORE)
     after = source_bytes(ROOT, SOURCE, AFTER)
     old = b'def settings(item,config):return dict(config or {},**item.getConfig())'
@@ -71,7 +71,7 @@ def review(path, image, revision):
     return dict(config or {},**local)'''
     assert before.count(old) == 1 and before.replace(old, new) == after
     assert source_bytes(ROOT, SOURCE, revision) == after == (ROOT/SOURCE).read_bytes()
-    baseline, baseline_files = capture(BASELINE, BEFORE)
+    baseline, baseline_files = capture(baseline_path, BEFORE)
     assert len(baseline['checks']) == 54
     assert [name for name, row in baseline['checks'].items() if not row['passed']] == [CASE]
     assert baseline['checks'][CASE]['error'] == 'AssertionError: Expected DriverException'
@@ -81,7 +81,7 @@ def review(path, image, revision):
     request = GetMessageClass(shape).FromString(bytes.fromhex(call['request']))
     token = unpack(request.config)['_OpenBEXICommandGroup']
     assert call['response'] == '0801'
-    with sqlite3.connect((BASELINE.parent/'workspace/driver.sqlite').as_uri()+'?mode=ro', uri=True) as db:
+    with sqlite3.connect((baseline_path.parent/'workspace/driver.sqlite').as_uri()+'?mode=ro', uri=True) as db:
         results = [json.loads(row[0]) for row in db.execute('SELECT result FROM command_results')]
     result, = [row for row in results if row['token'] == token]
     assert result['outcome'] == 'SUCCEEDED'
@@ -98,7 +98,7 @@ def review(path, image, revision):
     expected = hashlib.sha256(after).hexdigest()
     installed = fixed['runtime_sources']['integrated']['driver_composition']['manifest']['python_sources']
     assert installed[SOURCE.removeprefix('driver_plugin/src/')] == expected
-    return dict(passed=True, baseline=ref(BASELINE), candidate=ref(path), runtime_image=image,
+    return dict(passed=True, baseline=ref(baseline_path), candidate=ref(path), runtime_image=image,
         source_revision=revision, previous_source_revision=BEFORE, correction_revision=AFTER,
         source=SOURCE, before_sha256=hashlib.sha256(before).hexdigest(), after_sha256=expected,
         baseline_artifacts=baseline_files, candidate_artifacts=fixed_files,

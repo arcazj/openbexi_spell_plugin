@@ -10,6 +10,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'conformance'))
+from replay_inputs import capture, evidence
 import command_display_composed_report as report
 from check import supported_check
 
@@ -69,9 +70,10 @@ def test_v06_successors_reject_changed_or_unreviewed_source_chains(mutation):
 
 
 def test_composed_packages_independently_qualify_50_scoped_requirements():
-    saved = canonical()
+    saved = evidence('command_display_composed')
     actual = report.qualify({kind: Path(row['path']) for kind,row in saved['raw'].items()},
-                            saved['runtime_image'], saved['source_revision'])
+                            saved['runtime_image'], saved['source_revision'], locate=capture,
+                            current_cmd=Path(saved['routing_validation']['candidate']['path']))
     assert actual == saved and len(actual['qualified_contracts']) == 50
     assert len(actual['checks']) == 95+50*4 and not actual['full_v05_accepted']
     for contract in actual['qualified_contracts']:
@@ -81,7 +83,7 @@ def test_composed_packages_independently_qualify_50_scoped_requirements():
 @pytest.mark.parametrize('mutation', ['profile', 'missing-case', 'native-byte',
                                     'added-driver-byte', 'added-data-byte', 'unknown-driver-file'])
 def test_composed_capture_cannot_be_replaced_with_unqualified_evidence(tmp_path, mutation):
-    saved = canonical()
+    saved = evidence('command_display_composed')
     paths = {kind: Path(row['path']) for kind,row in saved['raw'].items()}
     raw = deepcopy(json.loads(paths['catalog'].read_bytes()))
     shutil.copytree(paths['catalog'].parent/'workspace', tmp_path/'workspace')
@@ -105,4 +107,5 @@ def test_composed_capture_cannot_be_replaced_with_unqualified_evidence(tmp_path,
     path.write_text(json.dumps(raw), encoding='utf-8')
     paths['catalog'] = path
     with pytest.raises((AssertionError, ValueError, KeyError)):
-        report.qualify(paths, saved['runtime_image'], saved['source_revision'])
+        report.qualify(paths, saved['runtime_image'], saved['source_revision'], locate=capture,
+                            current_cmd=Path(saved['routing_validation']['candidate']['path']))

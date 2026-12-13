@@ -5,6 +5,7 @@ Timeout is admission failure, never permission to send or replay an operation.
 """
 
 from collections import deque
+from contextlib import contextmanager
 import threading
 import time
 
@@ -70,6 +71,24 @@ class LedgerMutex:
         self.depth = 0
 
     def __enter__(self):
+        return self._acquire(object())
+
+    @contextmanager
+    def request(self, ticket):
+        """Queue one unique write request. The owner can inspect the FIFO prefix."""
+        self._acquire(ticket)
+        try:
+            yield
+        finally:
+            self.__exit__()
+
+    def queued(self):
+        with self.condition:
+            if self.owner != threading.get_ident():
+                raise RuntimeError("Only the ledger writer may inspect queued requests")
+            return tuple(self.waiters)
+
+    def _acquire(self, ticket):
         from .contracts import Fault
 
         actor = threading.get_ident()
@@ -79,7 +98,6 @@ class LedgerMutex:
                 return self
             if len(self.waiters) >= self.CAPACITY:
                 raise Fault(503, "driver_ledger_busy")
-            ticket = object()
             self.waiters.append(ticket)
             try:
                 while self.owner is not None or self.waiters[0] is not ticket:

@@ -8,12 +8,13 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'conformance'))
+from replay_inputs import evidence
 from legacy_compare_composed_report import CONTRACT, qualify
 
 
 @pytest.fixture(scope='module')
 def proof():
-    report = json.loads((ROOT / 'conformance/evidence/legacy_compare_composed.json').read_bytes())
+    report = evidence('legacy_compare_composed')
     return Path(report['raw']['path']), report['runtime_image']
 
 

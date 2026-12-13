@@ -9,16 +9,20 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'conformance'))
+from replay_inputs import capture
 import command_routing_review as report
 
 
 def canonical():
-    return json.loads((ROOT/'conformance/evidence/command_routing_validation.json').read_bytes())
+    saved = json.loads((ROOT/'conformance/evidence/command_routing_validation.json').read_bytes())
+    for key in ('baseline','candidate'):
+        saved[key]['path'] = str(capture(saved[key]['path']))
+    return saved
 
 
 def test_malformed_block_counterexample_and_native_recovery_are_reproducible():
     saved = canonical()
-    assert report.review(Path(saved['candidate']['path']), saved['runtime_image'], saved['source_revision']) == saved
+    assert report.review(Path(saved['candidate']['path']), saved['runtime_image'], saved['source_revision'], baseline_path=Path(saved['baseline']['path'])) == saved
 
 
 @pytest.mark.parametrize('mutation', ['effect-rpc', 'missing-rejection', 'source-body'])
@@ -43,4 +47,4 @@ def test_modified_routing_evidence_cannot_hide_a_command_effect(tmp_path, mutati
     path = tmp_path/'result.json'
     path.write_text(json.dumps(raw), encoding='utf-8')
     with pytest.raises((AssertionError, ValueError, KeyError)):
-        report.review(path, saved['runtime_image'], saved['source_revision'])
+        report.review(path, saved['runtime_image'], saved['source_revision'], baseline_path=Path(saved['baseline']['path']))

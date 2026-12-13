@@ -8,16 +8,17 @@ import pytest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'conformance'))
+from replay_inputs import capture
 from data_aggregate_report import component_checks,scope_spelling,qualify,MINIMA,MAPPINGS
 
 
 @pytest.fixture(scope='module')
 def captured():
     manifest=json.loads((ROOT/'conformance/evidence/data_aggregate_inputs.json').read_bytes())
-    raws={name:json.loads(Path(row['path']).read_bytes()) for name,row in manifest['raw'].items()}
+    raws={name:json.loads(capture(row['path']).read_bytes()) for name,row in manifest['raw'].items()}
     import hashlib
     for name,row in manifest['raw'].items():
-        assert hashlib.sha256(Path(row['path']).read_bytes()).hexdigest()==row['sha256']
+        assert hashlib.sha256(capture(row['path']).read_bytes()).hexdigest()==row['sha256']
     return raws,manifest['runtime_image']
 
 

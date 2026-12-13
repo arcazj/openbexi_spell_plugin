@@ -86,7 +86,7 @@ def compose(python, supplements):
     return checks
 
 
-def qualify(paths, image):
+def qualify(paths, image, *, locate=Path):
     assert set(paths) == {'python', 'comparison', 'database', 'values', 'user'}
     python = json.loads(paths['python'].read_bytes())
     validate_report(paths['python'], image, 488)
@@ -96,7 +96,7 @@ def qualify(paths, image):
     supplements = {
         'comparison': qualify_comparison(paths['comparison'], image),
         'database': qualify_database(paths['database'], image),
-        'values': qualify_values(paths['values'], paths['user'], image),
+        'values': qualify_values(paths['values'], paths['user'], image, locate=locate),
     }
     inputs = dict(python['inputs'])
     for report in supplements.values():
