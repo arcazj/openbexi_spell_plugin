@@ -1,5 +1,11 @@
 # OpenBEXI SPELL plugin
 
+**[LATEST RELEASE · v0.8.0-rc.3](https://github.com/arcazj/openbexi_spell_plugin/releases/tag/v0.8.0-rc.3)** · **[RELEASE NOTES](docs/RELEASE_NOTES.md)** · **[INSTALLATION GUIDE](docs/INSTALL.md)** · **[LIVE DEMO](https://arcazj.github.io/openbexi_ide/)**
+
+**DOWNLOAD APPLICATION** · [Portal + Compose](https://github.com/arcazj/openbexi_spell_plugin/releases/download/v0.8.0-rc.3/OpenBEXI-SPELL-Portal-0.8.0-rc.3.zip) · [Docker images](https://github.com/arcazj/openbexi_spell_plugin/releases/download/v0.8.0-rc.3/OpenBEXI-SPELL-Docker-0.8.0-rc.3-linux-amd64.tar.gz) · [JetBrains plugin](https://github.com/arcazj/openbexi_spell_plugin/releases/download/v0.8.0-rc.3/openbexi-spell-0.8.0.zip) · [SHA-256](https://github.com/arcazj/openbexi_spell_plugin/releases/download/v0.8.0-rc.3/SHA256SUMS.txt)
+
+For a desktop installation with the Python dependencies, choose [Windows x64](https://github.com/arcazj/openbexi_ide/releases/download/v1.2.2-rc.2/OpenBEXI-IDE-1.2.2-rc.2-windows-x64.zip) or [Linux x86-64](https://github.com/arcazj/openbexi_ide/releases/download/v1.2.2-rc.2/OpenBEXI-IDE-1.2.2-rc.2-linux-x86_64.zip). Native simulation requires both the portal ZIP and Docker archive. **Prerelease for local simulation.** Production qualification remains open.
+
 [![LAUNCH LIVE DEMO](docs/v0.8/screenshots/launch-demo.svg)](https://arcazj.github.io/openbexi_ide/)
 
 **[Open the SPELL portal](https://arcazj.github.io/openbexi_ide/)** · [Demo guide](https://github.com/arcazj/openbexi_ide/blob/main/docs/LIVE_DEMO.md) · [Download the offline ZIP](https://arcazj.github.io/openbexi_ide/OpenBEXI-SPELL-demo.zip) · [SHA-256](https://arcazj.github.io/openbexi_ide/SHA256SUMS.txt)

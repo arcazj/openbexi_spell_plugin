@@ -1,5 +1,7 @@
 # OpenBEXI SPELL version history
 
+Current prerelease · [v0.8.0-rc.3](https://github.com/arcazj/openbexi_spell_plugin/releases/tag/v0.8.0-rc.3) · [Release notes](RELEASE_NOTES.md) · [Installation](INSTALL.md)
+
 Use [main](https://github.com/arcazj/openbexi_spell_plugin/tree/main) for the current source and [GitHub Pages](https://arcazj.github.io/openbexi_ide/) for the browser demo. The demo [ZIP](https://arcazj.github.io/openbexi_ide/OpenBEXI-SPELL-demo.zip) and [checksum](https://arcazj.github.io/openbexi_ide/SHA256SUMS.txt) are published together on Pages.
 
 The table records the GitHub tags retired on December 13, 2026. Each link opens the exact source revision. File counts refer to uploaded release assets at that time and exclude generated source archives. SPELL v0.8 production qualification remains on hold.
