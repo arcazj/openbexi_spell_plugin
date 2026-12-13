@@ -4,23 +4,23 @@
 
 **[Open the SPELL portal](https://arcazj.github.io/openbexi_ide/)** · [Demo guide](https://github.com/arcazj/openbexi_ide/blob/main/docs/LIVE_DEMO.md) · [Download the offline ZIP](https://arcazj.github.io/openbexi_ide/OpenBEXI-SPELL-demo.zip) · [SHA-256](https://arcazj.github.io/openbexi_ide/SHA256SUMS.txt)
 
-Use `openbexi` for both **Login** and **Password**. The **DEMO** badge identifies the browser simulation. **Connected** means the built-in JavaScript simulator is ready. Open **Timeline**, select the paused `maneuver_checkout` session on SAT-A and choose **Control** or **Monitor (read only)**.
+The demo opens as **Flight-01 · Controller** without a login. Open **Timeline**, select `maneuver_checkout` on SAT-A and choose **Control**. Pin `TM.AOCS.PROGRESS`, select **Resume** and answer the return prompt.
 
-The demo uses the same screens as the local portal. It keeps sample data in your browser and cannot execute SPELL code or send commands. [Companion IDE](https://github.com/arcazj/openbexi_ide) · [Version history](docs/RELEASE_TAGS.md)
+The **DEMO** badge identifies browser playback. **Reset demo** restores the sample schedule in every open demo tab. All commands and readings stay in your browser. [Companion IDE](https://github.com/arcazj/openbexi_ide) · [Version history](docs/RELEASE_TAGS.md)
 
 OpenBEXI SPELL integrates native procedure execution with OpenBEXI IDE, IntelliJ IDEA and PyCharm. This candidate pairs the **SPELL 0.8.0 server** and GENERIC simulator driver with the **OpenBEXI IDE 1.2.2** portal. The root Python package remains the separate 0.1.0 simulator SDK.
 
-![SPELL Executor replay with sample telemetry and the active procedure line](docs/v0.8/screenshots/live-executor.png)
+![Flight-01 controlling the paused pointing maneuver with the telemetry trace and execution events](docs/v0.8/screenshots/live-executor.png)
 
 ## Explore the simulator
 
 | Workspace | Try it in the browser | With the local server |
 | --- | --- | --- |
-| [Timeline](https://arcazj.github.io/openbexi_ide/?page=timeline) | Browse two satellites, preview source and add a sample booking. | Preview, book, change the start mode or open the execution history. |
+| [Timeline](https://arcazj.github.io/openbexi_ide/?page=timeline) | Explore three satellites, add a booking and inspect a finished run’s history. | Preview, book, change the start mode or open the execution history. |
 | [Development](https://arcazj.github.io/openbexi_ide/?page=development) | Browse 51 examples and edit a local draft. | Check against the DSS catalog, test in isolation and submit for another engineer’s review. |
-| Executor and Monitor via [Timeline](https://arcazj.github.io/openbexi_ide/?page=timeline) | Open the **TLM** pin for `TM.AOCS.PROGRESS`. **Step** advances from 25% to 30%. **Resume** and **Pause** change playback in both tabs. | Take control, answer prompts, review recovery status and inspect recorded telemetry. |
-| [DSS](https://arcazj.github.io/openbexi_ide/?page=dss) | Watch the telemetry chart and open a sample command receipt. | Inspect the assigned simulator and manage its command and telemetry database. |
-| [Admin](https://arcazj.github.io/openbexi_ide/?page=admin) | Inspect example users and roles. | Manage access, satellites, simulators, monitor limits and timeline styles. |
+| Executor and Monitor via [Timeline](https://arcazj.github.io/openbexi_ide/?page=timeline) | Step, pause, resume or abort a session. For a timeout, open SAT-C’s `lock_recovery`, acknowledge the warning and resume. | Take control, answer prompts, review recovery status and inspect recorded telemetry. |
+| [DSS](https://arcazj.github.io/openbexi_ide/?page=dss) | Follow pointing and payload readings from the same playback and inspect command receipts. | Inspect the assigned simulator and manage its command and telemetry database. |
+| [Admin](https://arcazj.github.io/openbexi_ide/?page=admin) | Browse read-only sample records. | Manage access, satellites, simulators, monitor limits and timeline styles. |
 
 ## Run the portal locally
 
@@ -34,7 +34,7 @@ py -3.13 scripts\portal_compose.py up
 py -3.13 scripts\portal_compose.py ps
 ```
 
-Open the [local portal](http://127.0.0.1:19444/workspace/) and follow the [operator guide](https://github.com/arcazj/openbexi_ide/blob/main/docs/SPELL_PORTAL_SIMULATION.md). The local portal shows **SIMULATION** after sign-in. Keep this simulation on loopback. After active procedures finish, use `py -3.13 scripts\portal_compose.py stop` to stop services and retain their data.
+Open the [local portal](http://127.0.0.1:19444/workspace/) and follow the [operator guide](https://github.com/arcazj/openbexi_ide/blob/main/docs/SPELL_PORTAL_SIMULATION.md). The local server still requires sign-in for controller access and shows **SIMULATION** once connected. Keep this simulation on loopback. After active procedures finish, use `py -3.13 scripts\portal_compose.py stop` to stop services and retain their data.
 
 ![Timeline showing procedures grouped by satellite and the booking controls](docs/v0.8/screenshots/timeline.png)
 
